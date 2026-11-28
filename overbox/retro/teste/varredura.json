@@ -1,0 +1,158 @@
+{
+ "snes": {
+  "testados": 10,
+  "falhas": []
+ },
+ "megadrive": {
+  "testados": 10,
+  "falhas": []
+ },
+ "n64": {
+  "testados": 10,
+  "falhas": []
+ },
+ "psx": {
+  "testados": 10,
+  "falhas": []
+ },
+ "nes": {
+  "testados": 10,
+  "falhas": []
+ },
+ "mame": {
+  "testados": 10,
+  "falhas": []
+ },
+ "gba": {
+  "testados": 10,
+  "falhas": []
+ },
+ "gbc": {
+  "testados": 10,
+  "falhas": []
+ },
+ "gb": {
+  "testados": 10,
+  "falhas": [
+   "gb/Star Wars - The Empire Strikes Back (USA).zip",
+   "gb/Pop'n TwinBee (Europe).zip",
+   "gb/Q-bert for Game Boy (USA, Europe).zip",
+   "gb/Serpent (USA).zip",
+   "gb/Tom & Jerry (USA, Europe).zip",
+   "gb/Zoids Densetsu (Japan) (T).zip",
+   "gb/Marble Madness (USA, Europe).zip"
+  ]
+ },
+ "mastersystem": {
+  "testados": 10,
+  "falhas": []
+ },
+ "neogeo": {
+  "testados": 10,
+  "falhas": []
+ },
+ "dreamcast": {
+  "testados": 5,
+  "falhas": []
+ },
+ "nds": {
+  "testados": 10,
+  "falhas": []
+ },
+ "gamegear": {
+  "testados": 10,
+  "falhas": []
+ },
+ "segacd": {
+  "testados": 10,
+  "falhas": []
+ },
+ "sega32x": {
+  "testados": 10,
+  "falhas": []
+ },
+ "fbneo": {
+  "testados": 10,
+  "falhas": []
+ },
+ "arcade": {
+  "testados": 10,
+  "falhas": []
+ },
+ "neogeocd": {
+  "testados": 10,
+  "falhas": []
+ },
+ "pcengine": {
+  "testados": 10,
+  "falhas": []
+ },
+ "pcenginecd": {
+  "testados": 2,
+  "falhas": []
+ },
+ "supergrafx": {
+  "testados": 5,
+  "falhas": []
+ },
+ "3ds": {
+  "testados": 5,
+  "falhas": []
+ },
+ "3do": {
+  "testados": 5,
+  "falhas": []
+ },
+ "atari2600": {
+  "testados": 10,
+  "falhas": []
+ },
+ "atari5200": {
+  "testados": 10,
+  "falhas": []
+ },
+ "atari7800": {
+  "testados": 10,
+  "falhas": []
+ },
+ "jaguar": {
+  "testados": 10,
+  "falhas": []
+ },
+ "lynx": {
+  "testados": 10,
+  "falhas": []
+ },
+ "sg1000": {
+  "testados": 10,
+  "falhas": []
+ },
+ "ngpc": {
+  "testados": 10,
+  "falhas": []
+ },
+ "wswanc": {
+  "testados": 10,
+  "falhas": []
+ },
+ "virtualboy": {
+  "testados": 10,
+  "falhas": []
+ },
+ "sufami": {
+  "testados": 10,
+  "falhas": []
+ },
+ "msx2": {
+  "testados": 10,
+  "falhas": []
+ },
+ "colecovision": {
+  "testados": 10,
+  "falhas": []
+ },
+ "vectrex": {
+  "testados": 10,
+  "falhas": []
+ }
+}

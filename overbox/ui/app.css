@@ -1,0 +1,661 @@
+:root{
+  --bg:#07080a; --rail:#0b0d10; --surface:#111419; --raised:#171b21; --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
+  --text:#eef1f4; --soft:#b9c0c8; --muted:#7c858f; --accent:#00ff41; --accent-ink:#04140a; --accent-dim:rgba(0,255,65,.14);
+  --warn:#ffb020; --bad:#ff5a5a;
+  --display:"Chakra Petch","Segoe UI",sans-serif; --body:"Manrope","Segoe UI",sans-serif; --mono:"JetBrains Mono",Consolas,monospace; --logo:Anton,Impact,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:14px;-webkit-font-smoothing:antialiased;overflow:hidden;user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{cursor:default;opacity:.5}
+svg{display:block}
+.hidden{display:none!important}
+
+.app{display:grid;grid-template-columns:76px 1fr;height:100vh}
+
+/* ---------- trilho ---------- */
+.rail{background:var(--rail);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:18px 0 16px;gap:6px;z-index:5}
+.mark{width:44px;height:44px;border-radius:11px;background:#000;display:grid;place-items:center;margin-bottom:22px;font:400 17px/1 var(--logo);letter-spacing:.01em;color:#fff;padding-top:1px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.mark b{font-weight:400;color:var(--accent)}
+.nav{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:var(--muted);position:relative;transition:background .15s,color .15s}
+.nav:hover{background:var(--surface);color:var(--soft)}
+.nav.on{background:var(--accent-dim);color:var(--accent)}
+.nav.on::before{content:"";position:absolute;left:-14px;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--accent)}
+.nav .pip{position:absolute;top:8px;right:7px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font:700 10px/16px var(--body);text-align:center}
+.rail .grow{flex:1}
+.ver{font:500 10px var(--mono);color:#4b525b;letter-spacing:.04em}
+
+/* ---------- area principal ---------- */
+.main{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.top{height:56px;flex:none;display:flex;align-items:center;gap:16px;padding:0 28px;position:relative;z-index:3}
+.brand{display:flex;flex-direction:column;align-items:center;line-height:1}
+.brand .w{font:400 25px/1 var(--logo);letter-spacing:.005em;text-transform:uppercase}
+.brand .w b{font-weight:400;color:var(--accent)}
+.brand small{font:600 7.5px var(--body);letter-spacing:.42em;color:var(--soft);margin-top:3px;padding-left:.42em}
+.crumb{color:var(--muted);font-size:13px;padding-left:16px;border-left:1px solid var(--line2)}
+.offline{font-size:11.5px;color:var(--warn);border:1px solid rgba(255,176,32,.35);border-radius:6px;padding:3px 8px}
+.search{margin-left:auto;width:300px;height:34px;border-radius:9px;background:#111419;border:1px solid var(--line);display:flex;align-items:center;gap:9px;padding:0 12px;color:var(--muted)}
+.search:focus-within{border-color:rgba(0,255,65,.4)}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:500 13px var(--body)}
+.search input::placeholder{color:var(--muted)}
+.search kbd{font:500 10.5px var(--mono);color:#59616b;border:1px solid var(--line2);border-radius:5px;padding:1px 6px}
+
+.view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden}
+.view::-webkit-scrollbar{width:10px}
+.view::-webkit-scrollbar-thumb{background:rgba(255,255,255,.09);border-radius:5px;border:3px solid var(--bg)}
+.inner{position:relative;padding-top:56px;min-height:100%}
+
+/* ---------- destaque ---------- */
+.hero{position:absolute;inset:0 0 auto 0;height:470px;z-index:0;overflow:hidden}
+.hero img{position:absolute;right:0;top:0;width:78%;height:100%;object-fit:cover;object-position:62% 38%;transition:opacity .35s}
+.hero.capa img.fundo{width:100%;filter:blur(36px) brightness(.55) saturate(1.2);transform:scale(1.15)}
+.hero.capa img.box{width:auto;height:330px;right:9%;top:66px;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1)}
+.hero::after{content:"";position:absolute;inset:0;background:
+    linear-gradient(90deg,var(--bg) 22%,rgba(7,8,10,.86) 40%,rgba(7,8,10,.25) 70%,rgba(7,8,10,.1)),
+    linear-gradient(0deg,var(--bg) 2%,rgba(7,8,10,0) 46%),
+    linear-gradient(180deg,rgba(7,8,10,.65),rgba(7,8,10,0) 22%)}
+.hero.capa::after{background:linear-gradient(90deg,var(--bg) 18%,rgba(7,8,10,.7) 45%,rgba(7,8,10,0) 75%),linear-gradient(0deg,var(--bg) 2%,rgba(7,8,10,0) 46%)}
+.hero.capa img.box{z-index:1}
+.feature{position:relative;z-index:2;padding:26px 0 0 56px;max-width:660px;min-height:390px}
+.eyebrow{display:flex;gap:8px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.chip{font:600 10.5px var(--body);letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:6px;border:1px solid var(--line2);color:var(--soft);background:rgba(11,13,16,.55)}
+.chip.plat{color:var(--text);border-color:rgba(255,255,255,.22)}
+.chip.ok{color:var(--accent);border-color:rgba(0,255,65,.35);background:rgba(0,255,65,.07);display:flex;gap:6px;align-items:center}
+.chip.ok i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.chip.up{color:var(--warn);border-color:rgba(255,176,32,.4)}
+h1{font:700 58px/0.98 var(--display);letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+h1.longo{font-size:44px}
+h1 span{display:block;font-size:22px;letter-spacing:.3em;color:var(--soft);font-weight:600;margin-top:10px}
+.lede{margin-top:16px;color:var(--soft);font-size:15px;line-height:1.55;max-width:46ch}
+.facts{display:flex;gap:28px;margin-top:20px;flex-wrap:wrap}
+.fact dt{font:600 10.5px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fact dd{margin-top:5px;font:600 14px var(--body);font-variant-numeric:tabular-nums}
+.req{margin-top:14px;font-size:12.5px;color:var(--warn);display:flex;gap:7px;align-items:center}
+.actions{display:flex;gap:10px;margin-top:26px;align-items:center;position:relative}
+.play{height:52px;padding:0 30px 0 24px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font:700 15px var(--display);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,255,65,.22),inset 0 -2px 0 rgba(0,0,0,.18);white-space:nowrap}
+.play:hover{filter:brightness(1.06)}
+.play small{font:600 12px var(--body);letter-spacing:0;text-transform:none;opacity:.7}
+.second{height:52px;padding:0 20px;border-radius:12px;border:1px solid var(--line2);background:#14171c;font:700 13px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--text);display:flex;align-items:center;gap:10px}
+.second:hover{border-color:rgba(255,255,255,.25)}
+.second.up{border-color:rgba(255,176,32,.45);color:var(--warn)}
+.ghost{height:52px;width:52px;border-radius:12px;border:1px solid var(--line2);background:#14171c;display:grid;place-items:center;color:var(--soft)}
+.ghost:hover{color:var(--text);border-color:rgba(255,255,255,.25)}
+.prog{min-width:300px}
+.prog .bar{height:6px;border-radius:3px;margin:0}
+.prog .nums{display:flex;justify-content:space-between;margin-top:8px;font:500 11.5px var(--mono);color:var(--soft);font-variant-numeric:tabular-nums;gap:16px}
+.prog .nums em{font-style:normal;color:var(--muted)}
+.erro{margin-top:14px;font-size:13px;color:var(--bad);max-width:52ch;line-height:1.45}
+.menu{position:fixed;top:0;left:0;min-width:230px;background:var(--raised);border:1px solid var(--line2);border-radius:12px;padding:6px;box-shadow:0 20px 40px rgba(0,0,0,.55);z-index:40}
+.menu button{display:flex;width:100%;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;font-size:13px;font-weight:600;color:var(--soft);text-align:left}
+.menu button:hover{background:var(--surface);color:var(--text)}
+.menu button.bad{color:var(--bad)}
+
+/* ---------- biblioteca ---------- */
+.shelf{position:relative;z-index:2;padding:0 56px 110px}
+.shelf-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.shelf-head h2{font:600 18px var(--display);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.count{color:var(--muted);font-size:13px;white-space:nowrap}
+@media (max-width:1240px){.count{display:none}}   /* janela estreita: o título, os filtros e o seletor de modo ficam numa linha só */
+.filters{margin-left:auto;display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px}
+.filters button{height:28px;padding:0 13px;border-radius:7px;color:var(--muted);font-size:12.5px;font-weight:600;white-space:nowrap}
+.filters button.on{background:var(--raised);color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.card{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:var(--surface);box-shadow:0 14px 30px rgba(0,0,0,.45);transition:transform .2s;cursor:pointer;text-align:left}
+.card:hover{transform:translateY(-4px)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.card::after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
+.card.sel::after{box-shadow:inset 0 0 0 2px var(--accent),0 0 0 4px rgba(0,255,65,.12)}
+.card .plat{position:absolute;top:10px;left:10px;font:700 10px var(--mono);letter-spacing:.06em;padding:4px 7px;border-radius:6px;background:#0b0d10;border:1px solid rgba(255,255,255,.14)}
+.card .foot{position:absolute;left:0;right:0;bottom:0;padding:44px 12px 12px;background:linear-gradient(0deg,rgba(7,8,10,.96) 30%,rgba(7,8,10,0))}
+.card .name{font:600 13.5px/1.22 var(--display);letter-spacing:.02em}
+.card .state{margin-top:6px;display:flex;align-items:center;gap:7px;font-size:12px;color:var(--soft)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px rgba(0,255,65,.8);flex:none}
+.dot.up{background:var(--warn);box-shadow:0 0 8px rgba(255,176,32,.8)}
+.get{color:var(--text);font-weight:700}
+.get small{color:var(--muted);font-weight:500;margin-left:4px;font-size:12px}
+.bar{height:4px;border-radius:2px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:2px;box-shadow:0 0 10px rgba(0,255,65,.6);transition:width .4s}
+.bar.pause i{background:var(--muted);box-shadow:none}
+.pct{margin-left:auto;font:500 11px var(--mono);color:var(--accent)}
+.vazio{padding:60px 0;color:var(--muted);font-size:14px}
+
+/* capa gerada (jogo sem arte) */
+.gen{position:absolute;inset:0;background:
+    radial-gradient(120% 70% at 85% 10%,var(--g1,rgba(255,40,140,.55)),transparent 55%),
+    radial-gradient(110% 60% at 0% 100%,var(--g2,rgba(0,200,255,.45)),transparent 60%),
+    linear-gradient(160deg,var(--g3,#1a0b22),#07080a 70%);overflow:hidden}
+.gen::before{content:"";position:absolute;left:-20%;right:-20%;bottom:22%;height:46%;background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px 34px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 1px,transparent 1px 22px);
+    transform:perspective(220px) rotateX(58deg);transform-origin:bottom}
+.gen .t{position:absolute;left:16px;right:16px;top:15%;font:700 30px/0.94 var(--display);text-transform:uppercase;letter-spacing:.01em;color:#fff;text-shadow:0 0 18px rgba(255,60,160,.55);overflow-wrap:anywhere}
+.gen .t em{font-style:normal;display:block;font-size:64px;line-height:.9;background:linear-gradient(180deg,#fff,#ffb3dc);-webkit-background-clip:text;color:transparent;text-shadow:none}
+.gen .s{margin-top:12px;display:block;font:600 9.5px var(--body);letter-spacing:.26em;color:#9fe7ff;text-shadow:none}
+
+/* ---------- paginas (downloads, ajustes, suporte) ---------- */
+.page{padding:20px 56px 110px;max-width:980px}
+.page h2{font:700 30px var(--display);text-transform:uppercase;letter-spacing:.04em}
+.page .sub{color:var(--muted);margin-top:6px;font-size:14px}
+.list{margin-top:26px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.row img,.row .mini{width:46px;height:58px;border-radius:8px;object-fit:cover;flex:none;position:relative;overflow:hidden}
+.row .info{flex:1;min-width:0}
+.row .info b{font:600 15px var(--display);letter-spacing:.02em}
+.row .info .bar{margin-top:10px;height:6px;border-radius:3px}
+.row .info .nums{display:flex;justify-content:space-between;margin-top:7px;font:500 11.5px var(--mono);color:var(--soft)}
+.row .info .nums em{font-style:normal;color:var(--muted)}
+.row .acts{display:flex;gap:8px}
+.btn{height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px;color:var(--text);white-space:nowrap}
+.btn:hover{background:var(--raised)}
+.btn.prim{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.btn.prim:hover{filter:brightness(1.06);background:var(--accent)}
+.btn.bad{color:var(--bad)}
+.panel{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.panel h3{font:600 13px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.panel .val{margin-top:10px;display:flex;align-items:center;gap:14px}
+.panel .val code{flex:1;font:500 13px var(--mono);color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.panel p{margin-top:10px;color:var(--soft);font-size:13.5px;line-height:1.55}
+.contacts{margin-top:26px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;text-align:left;transition:border-color .15s}
+.contact:hover{border-color:rgba(0,255,65,.35)}
+.contact b{font:600 18px var(--display)}
+.contact span{color:var(--soft);font-size:13.5px;line-height:1.5}
+.contact em{font-style:normal;color:var(--accent);font-weight:700;font-size:13px;margin-top:6px}
+
+/* ---------- barra de download ---------- */
+.dock{position:absolute;left:28px;right:28px;bottom:18px;z-index:6;height:64px;border-radius:14px;background:#111419;border:1px solid var(--line2);display:flex;align-items:center;gap:14px;padding:0 10px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.dock .thumb{width:34px;height:46px;border-radius:6px;object-fit:cover;flex:none;position:relative;overflow:hidden;background:var(--raised)}
+.dock .what{min-width:240px;cursor:pointer}
+.dock .what b{display:block;font-weight:700;font-size:13.5px}
+.dock .what span{color:var(--muted);font-size:12px}
+.dock .track{flex:1}
+.dock .track .bar{margin:0;height:6px;border-radius:3px}
+.dock .nums{display:flex;justify-content:space-between;margin-top:7px;font:500 11.5px var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.dock .nums em{font-style:normal;color:var(--muted)}
+
+/* ---------- aviso e confirmacao ---------- */
+.toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);z-index:20;background:var(--raised);border:1px solid var(--line2);border-radius:12px;padding:12px 18px;font-size:13.5px;box-shadow:0 18px 40px rgba(0,0,0,.5);max-width:560px}
+.modal{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.6);display:grid;place-items:center}
+.modal .box{width:420px;background:var(--raised);border:1px solid var(--line2);border-radius:16px;padding:24px;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.modal h4{font:700 20px var(--display);text-transform:uppercase;letter-spacing:.03em}
+.modal p{margin-top:10px;color:var(--soft);line-height:1.55;font-size:14px}
+.modal .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.dock .thumb img,.dock .thumb .gen,.row .mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.row .mini .gen .t{font-size:9px;left:4px;right:4px}.row .mini .gen .t em{font-size:18px}.row .mini .gen .s,.dock .thumb .gen .s{display:none}.dock .thumb .gen .t{font-size:7px;left:3px;right:3px}.dock .thumb .gen .t em{font-size:14px}
+
+/* colecao (ex: trilogia Uncharted): um botao por jogo */
+.partes{margin-top:24px}
+.partes-t{font:600 10.5px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.partes-l{display:flex;gap:10px;align-items:stretch}
+.parte{display:flex;align-items:center;gap:12px;flex:1 1 0;min-width:0;padding:12px 14px 12px 12px;border-radius:12px;background:#14171c;border:1px solid var(--line2);text-align:left;transition:border-color .15s,background .15s}
+.parte:hover{border-color:rgba(0,255,65,.55);background:rgba(0,255,65,.08)}
+.parte .n{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font:700 16px var(--display);flex:none}
+.parte .tx{flex:1;display:flex;flex-direction:column;gap:2px}
+.parte b{font:600 14px var(--display);letter-spacing:.02em}
+.parte small{font-size:12px;color:var(--muted)}
+.parte svg{color:var(--accent);flex:none}
+/* (os botões de cada jogo ficam na linha dos botões, com o rótulo "Escolha qual jogar" em cima sem ocupar espaço) */
+.actions.tem-partes .partes-t{position:absolute;left:0;bottom:calc(100% + 7px);margin:0;white-space:nowrap}
+.actions .parte{height:100%;padding-top:0;padding-bottom:0}
+.actions.tem-partes .ghost,.actions.tem-partes .second{flex:none}
+.feature:has(.tem-partes){max-width:920px}
+.modo-fileira #v-biblioteca .feature:has(.tem-partes){max-width:clamp(780px,64vw,1240px)}
+.parte b,.parte small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* configuracoes do jogo (FPS, resolucao, tela) */
+.modal .box.opc{width:780px;max-width:calc(100vw - 32px);max-height:calc(100vh - 48px);padding:0;display:flex;flex-direction:column;overflow:hidden}
+.opc .o-topo{padding:24px 26px 0}
+.opc .o-corpo{overflow:auto;padding:0 26px 8px;overscroll-behavior:contain}
+.opc .o-sub{margin-top:4px;color:var(--muted);font-size:13px}
+#o-l{display:flex;flex-direction:column;margin-top:10px}
+/* grupos (campo "grupo" do catálogo): título, duas opções por linha; a comprida ("largo") ocupa a linha toda */
+.o-g{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;padding:14px 0 16px;border-top:1px solid var(--line)}
+.o-g:first-child{border-top:0;padding-top:4px}
+.o-gt{grid-column:1/-1;font:700 15px var(--display);text-transform:uppercase;letter-spacing:.05em;color:var(--text)}
+.o-g .op.largo{grid-column:1/-1}
+@media (max-width:760px){.o-g{grid-template-columns:1fr}}
+/* configurações completas do port (abre a tela do próprio port com a pasta do Overbox) */
+.o-port{display:flex;align-items:center;gap:14px;margin:4px 0 8px;padding:14px 16px;border:1px solid var(--line2);border-radius:12px;background:var(--surface)}
+.o-port>div{flex:1;font-size:13px;color:var(--muted);line-height:1.45}
+.o-port b{display:block;color:var(--text);font-size:13.5px;margin-bottom:2px}
+.o-port.hidden{display:none}
+/* rodapé fixo: Salvar sempre à vista enquanto as opções rolam */
+.opc .o-rodape{display:flex;align-items:center;gap:16px;padding:14px 26px 18px;border-top:1px solid var(--line2)}
+.opc .o-rodape .o-nota{flex:1;margin:0}
+.opc .o-rodape .acts{margin:0;flex-shrink:0}
+.op{display:flex;flex-direction:column;gap:9px}
+.op-n{font:600 11px var(--body);letter-spacing:.13em;text-transform:uppercase;color:var(--soft);display:flex;flex-direction:column;gap:3px}
+.op-n small{font-size:12px;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:400}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{padding:8px 13px;border-radius:9px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--soft);font:500 13px var(--body);font-variant-numeric:tabular-nums;transition:border-color .15s,background .15s,color .15s}
+.seg button:hover{border-color:rgba(255,255,255,.28);color:var(--text)}
+.seg button.on{border-color:var(--accent);background:rgba(0,255,65,.1);color:var(--accent)}
+.opc .o-nota{margin-top:22px;font-size:12.5px;color:var(--muted)}
+/* controle: destaque de onde está o foco e os botões com o nome de cada controle */
+body.gp :focus{outline:3px solid #2fe86b !important;outline-offset:3px}
+body.gp .card:focus{outline-offset:4px}
+body.gp,body.gp *{cursor:none}
+.bt{display:inline-block;min-width:20px;text-align:center;font:700 11px var(--mono);color:#0b0c0f;background:#cfd3d8;padding:2px 7px;margin-right:6px}
+.bt + .bt{margin-left:-2px}
+.bt-ps.bt-ok{color:#3b6fd8}.bt-ps.bt-voltar{color:#d8423b}.bt-ps.bt-x{color:#c2479a}.bt-ps.bt-y{color:#1f9e6a}
+.bt-ps{font-family:var(--body);font-size:13px;line-height:1.1}
+.gp-dicas{position:fixed;right:28px;bottom:18px;display:flex;gap:18px;color:#7c848d;font:600 12.5px var(--body);z-index:40;background:#0b0c0f;padding:8px 12px}
+
+/* tela de login (licença) */
+.login{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}
+.lg-box{width:100%;max-width:440px}
+.lg-marca{font:400 44px/1 var(--logo);letter-spacing:.01em;color:#fff;margin-bottom:34px}
+.lg-marca b{font-weight:400;color:var(--accent)}
+.lg-box h2{font:700 30px/1.05 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.lg-sub{margin-top:10px;color:var(--soft);font-size:14.5px;line-height:1.5}
+#lg-form{margin-top:26px;display:flex;flex-direction:column;gap:12px}
+#lg-email{height:52px;padding:0 16px;background:var(--surface);border:1px solid var(--line2);color:var(--text);font:500 16px var(--body);outline:none}
+#lg-email:focus{border-color:var(--accent)}
+#lg-form .play{justify-content:center;border-radius:0}
+#lg-form .play:disabled{opacity:.6}
+.lg-erro{margin-top:14px;color:#ff6b5e;font-size:14px;line-height:1.5}
+.lg-rodape{margin-top:28px;display:flex;flex-wrap:wrap;gap:20px}
+.lg-rodape button{color:var(--muted);font:600 13.5px var(--body);text-decoration:underline;text-underline-offset:3px}
+.lg-rodape button:hover{color:var(--text)}
+#lg-form .play{box-shadow:none}
+.lg-box h2{text-transform:none;font-size:28px}
+
+/* conta */
+.conta-rail{width:36px;height:36px;margin-bottom:10px;background:var(--surface);border:1px solid var(--line2);color:var(--soft);font:700 14px var(--display)}
+.conta-rail:hover{color:var(--text);border-color:var(--accent)}
+p.fora{color:var(--muted);font-size:14px}
+
+/* ---------- tutorial e ajuda ---------- */
+:root{--tt:#2fb46a}
+.tt-boas,.tt-ajuda{position:fixed;inset:0;z-index:80;background:rgba(4,5,7,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+.tt-caixa{width:100%;max-width:760px;background:var(--surface);border:1px solid var(--line2);padding:34px 36px 28px;animation:tt-entra .35s ease-out}
+.tt-marca{font:400 30px/1 var(--logo);color:#fff;margin-bottom:22px}
+.tt-marca b{font-weight:400;color:var(--accent)}
+.tt-caixa h2{font:700 30px/1.1 var(--display);letter-spacing:-.01em}
+.tt-lead{margin-top:10px;color:var(--soft);font-size:15px;line-height:1.55;max-width:60ch}
+.tt-lead b{color:var(--text)}
+.tt-modos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.tt-modo{background:var(--raised);border:1px solid var(--line);padding:18px 16px}
+.tt-modo > b{display:block;font:700 15px var(--display);margin:12px 0 6px}
+.tt-modo p{color:var(--soft);font-size:13.5px;line-height:1.5}
+.tt-ic{display:grid;place-items:center;width:42px;height:42px;background:#12301f;color:var(--tt)}
+.tt-fim{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:26px;flex-wrap:wrap}
+.tt-caixa .btn.prim,.tt-balao .btn.prim{background:var(--tt);border-color:var(--tt);color:#fff}
+@keyframes tt-entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.tt-tour{position:fixed;inset:0;z-index:80}
+.tt-luz{position:fixed;border:2px solid var(--tt);box-shadow:0 0 0 9999px rgba(4,5,7,.8);transition:all .3s ease;pointer-events:none}
+.tt-balao{position:fixed;width:340px;max-width:calc(100vw - 32px);background:var(--surface);border:1px solid var(--line2);border-top:3px solid var(--tt);padding:18px 20px 16px;transition:left .3s ease,top .3s ease}
+.tt-passo{font:600 12px var(--mono);color:var(--tt)}
+.tt-balao h3{font:700 20px/1.15 var(--display);margin-top:6px}
+.tt-texto{margin-top:8px;color:var(--soft);font-size:14px;line-height:1.55}
+.tt-texto b{color:var(--text)}
+.tt-balao .tt-fim{margin-top:16px;gap:8px}
+.tt-balao .btn{height:36px;padding:0 14px}
+.tt-esp{flex:1}
+.tt-pular{color:var(--muted);font:600 13px var(--body);text-decoration:underline;text-underline-offset:3px}
+.tt-pular:hover{color:var(--text)}
+.tt-tab table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13.5px}
+.tt-tab td,.tt-tab th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+.tt-tab th{font:600 12px var(--body);color:var(--muted)}
+.tt-tab td:first-child{color:var(--soft)}
+.tt-tab .on{color:var(--text);background:#12301f}
+.tt-tab th.on{color:var(--tt)}
+
+.tt-btn-ajuda{display:flex;align-items:center;gap:7px;height:38px;padding:0 12px;margin-left:10px;border:1px solid var(--line2);background:var(--surface);color:var(--soft);font:600 13px var(--body)}
+.tt-btn-ajuda svg{width:18px;height:18px}
+.tt-btn-ajuda:hover{color:var(--text);border-color:var(--tt)}
+.tt-ajuda{justify-content:flex-end;align-items:stretch;padding:0}
+.tt-gaveta{width:100%;max-width:560px;background:var(--surface);border-left:1px solid var(--line2);display:flex;flex-direction:column;animation:tt-gaveta .25s ease-out}
+@keyframes tt-gaveta{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.tt-topo{display:flex;align-items:center;justify-content:space-between;padding:22px 26px 14px}
+.tt-topo h2{font:700 26px var(--display)}
+.tt-abas{display:flex;gap:2px;flex-wrap:wrap;padding:0 26px;border-bottom:1px solid var(--line)}
+.tt-abas button{padding:9px 10px;color:var(--muted);font:600 13.5px var(--body);border-bottom:2px solid transparent}
+.tt-abas button.on{color:var(--text);border-bottom-color:var(--tt)}
+.tt-abas small{color:var(--tt);font-weight:600;margin-left:4px}
+.tt-corpo{flex:1;overflow:auto;padding:18px 26px}
+.tt-item{padding:12px 0;border-bottom:1px solid var(--line)}
+.tt-item dt{font:700 15px var(--display)}
+.tt-item dd{margin-top:3px;color:var(--soft);font-size:14px;line-height:1.55}
+.tt-intro{color:var(--soft);font-size:14px;line-height:1.55;margin:4px 0 8px}
+.tt-tab.larga{overflow:auto}
+.tt-rodape{display:flex;gap:10px;padding:16px 26px;border-top:1px solid var(--line);flex-wrap:wrap}
+@media (max-width:760px){.tt-modos{grid-template-columns:1fr}.tt-caixa{padding:24px 20px}}
+.tt-balao.largo{width:440px}
+.tt-tab td{vertical-align:top}
+.tt-caixa .btn:focus-visible,.tt-balao .btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+.top{transition:background .2s,border-color .2s;border-bottom:1px solid transparent}
+.top.solida{background:var(--bg);border-bottom-color:var(--line)}
+/* o topo (logo OVERBOX + busca) é só da Biblioteca. Nas outras abas o título da página diz onde a pessoa está */
+body:not([data-view="biblioteca"]) .top{display:none}
+body:not([data-view="biblioteca"]) .view:not(#v-retro) .inner{padding-top:18px}
+/* sem as etiquetas em cima do nome: o título desce um pouco pra manter o destaque no mesmo lugar */
+.feature{padding-top:18px}
+
+/* ---------- banner do jogo: as artes trocam sozinhas ----------
+   Cada arte aparece INTEIRA (16:9, sem recorte e sem zoom de enquadramento), encostada à direita com a altura
+   do topo; a borda esquerda some no fundo pra dar lugar ao texto. O movimento é só uma aproximação bem leve. */
+.hero img.sl{left:auto;right:0;top:0;width:auto;height:100%;aspect-ratio:16/9;max-width:none;object-fit:cover;object-position:50% 50%;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%);
+  opacity:0;transition:opacity 1.2s ease;transform-origin:100% 50%;will-change:opacity,transform}
+.hero img.sl.on{opacity:1}
+.hero img.sl.zoom{animation:hero-perto 9s linear forwards}
+.hero img.sl.volta{animation:hero-longe 9s linear forwards}
+@keyframes hero-perto{from{transform:scale(1)}to{transform:scale(1.03)}}
+@keyframes hero-longe{from{transform:scale(1.03)}to{transform:scale(1)}}
+/* escurece só a esquerda (texto) e uma faixa fina embaixo: a arte aparece inteira */
+.hero::after{background:
+    linear-gradient(90deg,var(--bg) 22%,rgba(7,8,10,.82) 38%,rgba(7,8,10,.3) 62%,rgba(7,8,10,.05) 85%),
+    linear-gradient(0deg,var(--bg) 0%,rgba(7,8,10,.5) 8%,rgba(7,8,10,0) 22%),
+    linear-gradient(180deg,rgba(7,8,10,.55),rgba(7,8,10,0) 18%)}
+/* tracinhos: quantas artes tem e qual está passando (o da vez enche até trocar). Clique pula pra outra */
+.hero-pontos{position:absolute;right:56px;top:416px;z-index:3;display:flex;gap:6px}
+.hero-pontos i{position:relative;display:block;width:26px;height:16px;cursor:pointer}
+.hero-pontos i::before,.hero-pontos i b{content:"";position:absolute;left:0;top:6px;height:3px}
+.hero-pontos i::before{right:0;background:rgba(255,255,255,.24)}
+.hero-pontos i:hover::before{background:rgba(255,255,255,.45)}
+.hero-pontos i b{width:0;background:var(--text)}
+.hero-pontos i.on b{animation:hero-tempo linear forwards}
+@keyframes hero-tempo{to{width:100%}}
+@media (prefers-reduced-motion:reduce){.hero img.sl,.hero-pontos i b{animation:none!important}.hero-pontos i.on b{width:100%}}
+.view :focus{scroll-margin-top:72px;scroll-margin-bottom:24px}
+
+/* ajuda e conta: ícones da barra da esquerda, iguais aos de navegação */
+.rail-btn{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:var(--muted);transition:background .15s,color .15s}
+.rail-btn:hover{background:var(--surface);color:var(--soft)}
+#conta-rail{margin-bottom:6px}
+
+.tt-selo{display:inline-block;font:600 12px var(--mono);color:var(--tt);border:1px solid #1f6b43;background:#0f2a1b;padding:3px 9px;margin-bottom:12px}
+.tt-grato{margin-top:14px;padding:16px 18px;background:var(--raised);border-left:3px solid var(--tt)}
+.tt-grato p{color:var(--soft);font-size:14.5px;line-height:1.6}
+.tt-grato p + p{margin-top:8px}
+
+/* escolher o HD da instalação */
+.modal .box.discos{width:520px;max-width:calc(100vw - 32px)}
+#d-l{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.disco{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;text-align:left;padding:12px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--surface)}
+.disco:hover:not(:disabled){border-color:var(--accent)}
+.disco:disabled{opacity:.5;cursor:not-allowed}
+.disco .d-n{font:700 15px var(--display)}
+.disco .d-n small{font:600 11px var(--body);color:var(--accent);margin-left:6px}
+.disco .d-l{font-size:13px;color:var(--soft);text-align:right}
+.disco .d-barra{grid-column:1 / -1;height:6px;border-radius:3px;background:var(--raised);overflow:hidden}
+.disco .d-barra i{display:block;height:100%;background:var(--muted)}
+.disco .d-p{grid-column:1 / -1;font:500 11.5px var(--mono);color:var(--muted)}
+/* configurações: sons e abertura */
+.ops-sons{display:flex;flex-direction:column;gap:18px;margin-top:16px}
+.ops-sons .op.apagado{opacity:.5}
+/* dicas dos botões do controle: com a barra de download aberta, ficam logo acima dela (não por cima) */
+.com-dock .gp-dicas{bottom:94px}
+
+/* ---------- Biblioteca em fileira (como a tela inicial de um console) ----------
+   Informações do jogo escolhido + fileira de capas, as duas juntas e CENTRALIZADAS na altura (o espaço de cima fica igual
+   ao de baixo). Tudo é medido pela altura da tela, como as telas de console feitas pra TV. O banner é o de sempre: a arte
+   16:9 inteira encostada à direita, do topo até a fileira (app.js alturaHero põe a altura em --alt-hero). */
+.modo-fileira #v-biblioteca{
+  --ch:clamp(200px,33vh,420px);                    /* altura da capa */
+  --cw:calc(var(--ch) * .8);                       /* largura (4:5) */
+  overflow:hidden}
+.modo-fileira .com-dock #v-biblioteca{--doca:78px;--ch:clamp(190px,29vh,380px)}   /* barra de download aberta: capas um pouco menores */
+.modo-fileira .gp.com-dock #v-biblioteca{--doca:122px}   /* com controle: as dicas dos botões ficam entre a fileira e a barra */
+.modo-fileira #v-biblioteca .inner{display:flex;flex-direction:column;justify-content:center;height:100%;min-height:0;padding-bottom:var(--doca,0px)}
+.modo-fileira #v-biblioteca .hero{height:var(--alt-hero,62%)}
+.modo-fileira #v-biblioteca .hero-pontos{top:calc(var(--alt-hero,62%) - 104px);bottom:auto}
+/* informações do jogo, crescendo junto com a tela */
+.modo-fileira #v-biblioteca .feature{flex:none;min-height:0;max-width:clamp(560px,50vw,980px);padding:0 0 2.4vh 56px}
+.modo-fileira #v-biblioteca h1{font-size:clamp(40px,6.2vh,82px)}
+.modo-fileira #v-biblioteca h1.longo{font-size:clamp(34px,5vh,66px)}
+.modo-fileira #v-biblioteca h1 span{font-size:clamp(16px,2.2vh,26px)}
+.modo-fileira #v-biblioteca .lede{margin-top:1.6vh;font-size:clamp(14px,1.8vh,21px);max-width:52ch}
+.modo-fileira #v-biblioteca .facts{margin-top:2vh;gap:clamp(22px,3vh,40px)}
+.modo-fileira #v-biblioteca .fact dt{font-size:clamp(10px,1.15vh,13px)}
+.modo-fileira #v-biblioteca .fact dd{font-size:clamp(13px,1.65vh,19px)}
+.modo-fileira #v-biblioteca .req{font-size:clamp(12px,1.4vh,16px)}
+.modo-fileira #v-biblioteca .actions{margin-top:2.6vh}
+.modo-fileira #v-biblioteca .play,.modo-fileira #v-biblioteca .second{height:clamp(46px,5.8vh,66px);font-size:clamp(13px,1.6vh,18px)}
+.modo-fileira #v-biblioteca .ghost{height:clamp(46px,5.8vh,66px);width:clamp(46px,5.8vh,66px)}
+/* a fileira */
+.modo-fileira #v-biblioteca .shelf{flex:none;padding:0 56px}
+.modo-fileira #v-biblioteca .shelf-head{margin-bottom:10px}
+.modo-fileira #v-biblioteca .shelf-head h2{font-size:clamp(16px,2vh,24px)}
+.modo-fileira #v-biblioteca .grid{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;scrollbar-width:none;padding:26px 10px 6px;margin:-4px -10px 0}
+.modo-fileira #v-biblioteca .grid::-webkit-scrollbar{display:none}
+.modo-fileira #v-biblioteca .grid .card{flex:none;width:var(--cw);aspect-ratio:4/5;transform-origin:50% 100%;transition:transform .22s cubic-bezier(.2,.8,.3,1),filter .22s}
+.modo-fileira #v-biblioteca .grid .card .name{font-size:clamp(13px,calc(var(--cw) * .064),18px)}
+.modo-fileira #v-biblioteca .grid .card .state{font-size:clamp(12px,calc(var(--cw) * .052),15px)}
+.modo-fileira #v-biblioteca .grid .card:not(.sel){filter:brightness(.74)}
+.modo-fileira #v-biblioteca .grid .card.sel{transform:scale(1.07);z-index:1;box-shadow:0 22px 44px rgba(0,0,0,.6)}   /* a escolhida cresce, sem borda */
+.modo-fileira #v-biblioteca .grid .card:not(.sel):hover{transform:none}
+.modo-fileira #v-biblioteca .grid .card.sel::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.modo-fileira #v-biblioteca .grid .card:focus-visible{outline:none}
+/* com o controle também: na fileira a capa escolhida já cresce e as outras apagam, sem borda verde (ela pediu) */
+html.modo-fileira body.gp #v-biblioteca .grid .card:focus{outline:none !important}
+.modo-fileira #v-biblioteca .grid .vazio{padding:40px 0;color:var(--muted)}
+/* tela baixa: a descrição e o aviso encurtam pra caber */
+@media (max-height:940px){
+  .modo-fileira #v-biblioteca .lede{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media (max-height:760px){
+  .modo-fileira #v-biblioteca .lede{-webkit-line-clamp:1}
+  .modo-fileira #v-biblioteca .req span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+
+/* fileira: sem a etiqueta do console e sem os GB nas capas e no botão Instalar */
+.modo-fileira #v-biblioteca .card .plat{display:none}
+.modo-fileira #v-biblioteca .card .get small,.modo-fileira #v-biblioteca .play small{display:none}
+/* trocar Grade/Fileira: as capas voam do lugar delas na grade pro lugar na fileira (app.js mudarModo) */
+::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+/* o texto do jogo não aparece em dobro: o antigo some rápido e o novo entra já no lugar novo */
+::view-transition-old(destaque){animation:.16s ease-out both vt-some}
+::view-transition-new(destaque){animation:.34s .1s ease-out both vt-surge}
+@keyframes vt-some{to{opacity:0}}
+@keyframes vt-surge{from{opacity:0}}
+/* trocar o jeito de mostrar (ao lado dos filtros) */
+.modos{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px;margin-left:10px}
+.modos button{height:28px;width:34px;display:grid;place-items:center;border-radius:7px;color:var(--muted)}
+.modos button:hover{color:var(--text)}
+.modos button.on{background:var(--raised);color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}
+/* requisitos do jogo */
+.req-bt svg{opacity:.85}
+.modal .box.reqs{width:520px;max-width:calc(100vw - 32px)}
+#r-l{margin-top:16px;display:flex;flex-direction:column;gap:14px}
+#r-l .r{display:flex;flex-direction:column;gap:4px}
+#r-l dt{font:600 10.5px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+#r-l dd{font-size:14px;color:var(--text);line-height:1.5}
+#r-l .aviso dd{color:var(--warn)}
+#r-l .r-nada{margin-top:2px;color:var(--muted);font-size:13px}
+/* ---------- controle conectado ----------
+   Faixa sólida que sai da barra lateral com o desenho do controle de verdade, no estilo das telas de controle da Steam (corpo
+   escuro, contorno cinza, os botões de cada marca). A luz dele pisca enquanto "conecta" e fica acesa; depois a faixa recolhe e
+   o controle fica pequeno na barra lateral enquanto estiver ligado. */
+.ctl .corpo{fill:#0d1219}
+.ctl .c{fill:none;stroke:#6f7884;stroke-width:1.4px}
+.ctl .l{fill:none;stroke:#4c5460;stroke-width:.8px}
+.ctl .d{fill:#78818d}
+.ctl .sb{fill:none;stroke-width:1.3px}
+.ctl .lt{fill:#78818d;font:700 46px/1 Arial,sans-serif;text-anchor:middle}
+.ctl .lt.fina{font-weight:400;font-size:40px}
+.ctl .xl{fill:none;stroke:#0d1219;stroke-width:11;stroke-linecap:round}
+.ctl .xl.xt{stroke-width:6}
+.ctl .logo{fill:#a3abb6}
+/* luzes: apagadas, piscando enquanto conecta e acesas */
+.ctl-ps .luz{fill:none;stroke:#2a3039;stroke-width:2.6px}
+.ctl-xbox .luz{fill:#59616d}
+.ctl-nintendo .luz{fill:#2a3039}
+.gp-rail .ctl-ps .luz,.gp-aviso.ok .ctl-ps .luz{stroke:#3d8bff}
+.gp-rail .ctl-xbox .luz,.gp-aviso.ok .ctl-xbox .luz{fill:#e9edf2}
+.gp-rail .ctl-nintendo .luz.l1,.gp-aviso.ok .ctl-nintendo .luz.l1{fill:#3ddc84}
+.gp-aviso.vai:not(.ok):not(.desc) .ctl-ps .luz{animation:ga-pisca-ps 1s .45s ease-in-out both}
+.gp-aviso.vai:not(.ok):not(.desc) .ctl-xbox .luz{animation:ga-pisca-xb 1s .45s ease-in-out both}
+.gp-aviso.vai:not(.ok):not(.desc) .ctl-nintendo .luz{animation:ga-varre .48s ease-in-out 2 both}
+.gp-aviso.vai:not(.ok):not(.desc) .ctl-nintendo .l1{animation-delay:.45s}
+.gp-aviso.vai:not(.ok):not(.desc) .ctl-nintendo .l2{animation-delay:.53s}
+.gp-aviso.vai:not(.ok):not(.desc) .ctl-nintendo .l3{animation-delay:.61s}
+.gp-aviso.vai:not(.ok):not(.desc) .ctl-nintendo .l4{animation-delay:.69s}
+@keyframes ga-pisca-ps{0%,32%,64%{stroke:#2a3039}16%,48%,82%,100%{stroke:#3d8bff}}
+@keyframes ga-pisca-xb{0%,32%,64%{fill:#59616d}16%,48%,82%,100%{fill:#e9edf2}}
+@keyframes ga-varre{0%,100%{fill:#2a3039}35%{fill:#3ddc84}}
+/* desconectou: a luz apaga e o controle esmaece */
+.gp-aviso.desc .ctl-ps .luz{animation:ga-apaga-ps .5s .35s ease both}
+.gp-aviso.desc .ctl-xbox .luz{animation:ga-apaga-xb .5s .35s ease both}
+@keyframes ga-apaga-ps{from{stroke:#3d8bff}to{stroke:#2a3039}}
+@keyframes ga-apaga-xb{from{fill:#e9edf2}to{fill:#59616d}}
+.gp-aviso.desc .ga-ico{animation:ga-esmaece .5s .35s ease both}
+@keyframes ga-esmaece{to{opacity:.5}}
+/* pequeno na barra lateral: só o contorno, os analógicos e a luz */
+.gp-rail{width:56px;height:40px;display:grid;place-items:center;position:relative;margin-bottom:4px}
+.gp-rail svg{width:46px;height:auto;display:block}
+.gp-rail .ctl .c{stroke:#9aa2ad;stroke-width:1.2px}
+.gp-rail .ctl .l,.gp-rail .ctl .sb,.gp-rail .ctl .lt,.gp-rail .ctl .d,.gp-rail .ctl .xl,.gp-rail .ctl .logo{display:none}
+.gp-rail.espera{visibility:hidden}
+.gp-rail.entra{animation:gp-pop .38s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes gp-pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+/* a faixa */
+.gp-aviso{position:fixed;left:76px;z-index:45;display:flex;align-items:center;gap:20px;min-width:400px;padding:14px 32px 14px 18px;background:#111419;border:1px solid var(--line2);border-left:3px solid var(--accent);opacity:0;pointer-events:none;transform:translateX(-28px)}
+.gp-aviso.vai{animation:ga-entra .42s cubic-bezier(.2,.9,.3,1) forwards}
+.gp-aviso.sai{animation:ga-sai .32s cubic-bezier(.6,0,.8,.4) forwards}
+@keyframes ga-entra{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes ga-sai{from{opacity:1;transform:none}to{opacity:0;transform:translateX(-44px)}}
+.ga-ico{flex:none}
+.ga-ico svg{width:164px;height:auto;display:block}
+.gp-aviso.vai .ga-ico svg{animation:ga-ctl .5s .06s cubic-bezier(.2,.9,.3,1) both}
+@keyframes ga-ctl{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ga-tx b{display:flex;align-items:center;gap:9px;font:700 16px var(--display);letter-spacing:.02em}
+.ga-marca{width:20px;height:20px;flex:none;fill:currentColor}
+.ga-tx span{display:block;margin-top:5px;font-size:13px;color:var(--soft)}
+.gp-aviso.ok .ga-tx span{color:var(--accent)}
+.gp-aviso.desc{border-left-color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.gp-aviso .ctl .luz,.gp-aviso .ga-ico svg,.gp-aviso .ga-ico{animation:none!important}}
+/* ---------- destaque com tamanho fixo ----------
+   Todo jogo ocupa o mesmo espaço, pra estante e os botões não pularem quando troca de jogo: o nome fica numa caixa de altura
+   fixa encostado embaixo (cabe 1 linha + subtítulo ou 2 linhas; app.js encaixarTitulo diminui a letra do que não cabe), a
+   descrição tem sempre 2 linhas (o texto inteiro aparece passando o mouse) e os dados e os botões ficam numa linha só. */
+#feature h1{height:1.62em;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+#feature h1 .nm{display:block;text-wrap:balance}
+#feature h1 span{margin-top:.45em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#feature .lede{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;height:2lh;max-width:58ch}
+.lede.erro{margin-top:16px;font-size:15px;line-height:1.55;max-width:58ch;color:var(--bad)}   /* (o erro do download fica no lugar da descrição, do mesmo tamanho) */
+#feature .facts{flex-wrap:nowrap;overflow:hidden}
+#feature .fact{flex:none}
+#feature .actions{flex-wrap:nowrap;height:52px}
+#feature .prog{flex:0 1 300px;min-width:200px}
+.modo-fileira #v-biblioteca #feature .lede{max-width:52ch}
+.modo-fileira #v-biblioteca #feature .actions{height:clamp(46px,5.8vh,66px)}
+@media (max-height:760px){.modo-fileira #v-biblioteca #feature .lede{-webkit-line-clamp:1;height:1lh}}
+/* ---------- entrada no jogo (entrada.js) e a tela de carregando ----------
+   Cortina de luz: a linha da abertura corta a tela e a arte do jogo abre a partir dela. Portal: um círculo sai do botão Jogar
+   e engole a tela, com um anel de luz na borda. Mergulho: a tela escurece e a arte do jogo vem de perto. Depois fica a arte
+   em tela cheia com o nome do jogo e "Carregando" até a janela do jogo aparecer. Só transform, opacity e recorte. */
+#entrando{position:fixed;inset:0;z-index:95;display:none;--atraso:.75s}
+#entrando.ativo{display:block}
+#entrando .en-veu{position:absolute;inset:0;background:#000;opacity:0}
+#entrando .en-palco{position:absolute;inset:0;background:#000;overflow:hidden}
+#entrando .en-arte{position:absolute;inset:0;overflow:hidden}
+#entrando .en-arte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:en-respira 16s ease-out forwards;will-change:transform}
+#entrando .en-arte img.px{image-rendering:pixelated}
+@keyframes en-respira{to{transform:scale(1.14)}}
+#entrando .en-escuro{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.55) 34%,rgba(0,0,0,.12) 70%),linear-gradient(90deg,rgba(0,0,0,.66),rgba(0,0,0,0) 55%)}
+#entrando .en-tx{position:absolute;left:clamp(32px,6vw,96px);right:clamp(32px,6vw,96px);bottom:clamp(40px,9vh,110px)}
+#entrando .en-tx small{display:block;font:700 12px var(--body);letter-spacing:.42em;text-transform:uppercase;color:var(--accent)}
+#entrando .en-tx h2{margin-top:10px;font:700 clamp(40px,6.4vw,96px)/.96 var(--display);text-transform:uppercase;letter-spacing:-.01em;max-width:18ch}
+#entrando .en-sub{margin-top:10px;font:600 clamp(14px,1.6vw,20px) var(--display);letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
+#entrando .en-sub:empty{display:none}
+#entrando .en-st{margin-top:18px;font-size:15px;color:#cfd3d8}
+#entrando .en-barra{position:relative;margin-top:14px;width:min(440px,42vw);height:3px;background:rgba(255,255,255,.14);overflow:hidden}
+#entrando .en-barra i{position:absolute;top:0;bottom:0;left:0;width:32%;background:var(--accent);animation:en-carrega 1.3s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes en-carrega{from{transform:translateX(-100%)}to{transform:translateX(320%)}}
+#entrando .en-dica{position:absolute;right:clamp(32px,4vw,56px);bottom:32px;font-size:12.5px;color:#8a929b;display:flex;gap:8px;align-items:center}
+#entrando .en-tx,#entrando .en-dica{opacity:0;transform:translateY(14px);animation:en-texto .5s var(--atraso) cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes en-texto{to{opacity:1;transform:none}}
+/* menu do Overbox por cima do jogo retrô (pausa.js): a janela vira um painel na esquerda; a linha verde separa do jogo */
+#pausa{position:fixed;inset:0;z-index:500;display:flex;flex-direction:column;background:var(--rail);border-right:3px solid var(--accent);padding:clamp(28px,6vh,64px) clamp(22px,3vw,40px) 26px;overflow:hidden}
+#pausa .pz-topo small{display:block;font:700 12px var(--body);letter-spacing:.42em;text-transform:uppercase;color:var(--accent)}
+#pausa .pz-topo h2{margin-top:12px;font:700 clamp(24px,2.4vw,34px)/1.06 var(--display);text-transform:uppercase;letter-spacing:.01em;color:var(--text);overflow-wrap:anywhere}
+#pausa .pz-topo p{margin-top:8px;font:600 13px var(--display);letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+#pausa .pz-corpo{flex:1;min-height:0;overflow:auto;margin-top:clamp(24px,5vh,52px);display:flex;flex-direction:column;gap:2px}
+#pausa .pz-op{display:block;width:100%;flex:none;text-align:left;padding:13px 16px 13px 17px;border-left:3px solid transparent;font:600 18px var(--display);letter-spacing:.02em;color:var(--text)}
+#pausa .pz-op small{display:block;margin-top:3px;font:500 13px var(--body);letter-spacing:0;color:var(--muted)}
+#pausa .pz-op:hover,#pausa .pz-op:focus{outline:none;background:var(--raised);border-left-color:var(--accent)}
+#pausa .pz-op:focus small,#pausa .pz-op:hover small{color:var(--soft)}
+#pausa .pz-op.pz-prim{color:var(--accent)}
+#pausa .pz-op.pz-sair:hover,#pausa .pz-op.pz-sair:focus{border-left-color:var(--bad);color:#ffd5d5}
+#pausa .pz-op:disabled{opacity:.42;background:none;border-left-color:transparent}
+#pausa .pz-pergunta{font:700 22px var(--display);color:var(--text);margin:4px 0 0 17px}
+#pausa .pz-texto{margin:8px 0 18px 17px;font-size:14px;line-height:1.6;color:var(--soft)}
+#pausa .pz-ctl{margin:0 0 16px 17px;font-size:14px;line-height:1.65;color:#cfd3d8}
+#pausa .pz-ctl h3{margin:14px 0 6px;font:700 12px var(--body);letter-spacing:.3em;text-transform:uppercase;color:var(--accent)}
+#pausa .pz-ctl h3:first-child{margin-top:0}
+#pausa .pz-ctl p+p{margin-top:6px}
+#pausa .bt{margin:0 1px;padding:1px 6px;font-size:11.5px}
+#pausa .pz-dicas{display:flex;gap:18px;margin-top:18px;font-size:12.5px;color:#8a929b}
+#pausa .pz-dicas span{display:flex;align-items:center}
+/* quadro "Como jogar": canto de cima à esquerda, onde o olho começa a ler, alinhado com o nome do jogo */
+#entrando .en-ctl{position:absolute;top:clamp(28px,6vh,64px);left:clamp(32px,6vw,96px);width:min(430px,40vw);background:var(--surface);border-left:3px solid var(--accent);padding:16px 20px 15px 18px;opacity:0;transform:translateY(-10px);animation:en-texto .5s calc(var(--atraso) + .15s) cubic-bezier(.2,.8,.2,1) forwards}
+#entrando .en-ctl-tit{display:block;margin-bottom:10px;font:600 15px var(--display);letter-spacing:.03em;color:var(--text)}
+#entrando .en-ctl-l{display:flex;gap:12px;align-items:flex-start;font:500 13.5px/1.6 var(--body);color:#cfd3d8}
+#entrando .en-ctl-l+.en-ctl-l{margin-top:8px}
+#entrando .en-ctl-l svg{flex:none;width:18px;height:18px;margin-top:2px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#entrando .en-ctl .bt{margin:0 1px;padding:1px 6px;font-size:11.5px}
+#entrando .en-linha{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#fff;transform:scaleX(0);transform-origin:0 50%;opacity:0}
+#entrando .en-anel{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#entrando .en-anel circle{fill:none;stroke:var(--accent);stroke-width:2px;opacity:0}
+/* cortina de luz */
+#entrando.e-cortina .en-linha{animation:en-linha .34s cubic-bezier(.6,0,.2,1) forwards,en-some .25s .7s forwards}
+#entrando.e-cortina .en-palco{clip-path:inset(50% 0 50% 0);animation:en-abre .62s .32s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes en-linha{from{opacity:1;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+@keyframes en-abre{to{clip-path:inset(0 0 0 0)}}
+@keyframes en-some{to{opacity:0}}
+/* portal */
+#entrando.e-portal{--atraso:.6s}
+#entrando.e-portal .en-veu{animation:en-escurece .5s ease forwards}
+#entrando.e-portal .en-palco{clip-path:circle(0 at var(--x) var(--y));animation:en-portal .78s cubic-bezier(.65,0,.25,1) forwards}
+#entrando.e-portal .en-anel circle{animation:en-anel .78s cubic-bezier(.65,0,.25,1) forwards}
+@keyframes en-portal{to{clip-path:circle(150vmax at var(--x) var(--y))}}
+@keyframes en-anel{0%{r:0;opacity:1}80%{opacity:1}100%{r:150vmax;opacity:0}}
+/* mergulho */
+#entrando.e-mergulho{--atraso:.95s}
+#entrando.e-mergulho .en-veu{animation:en-escurece .42s ease forwards}
+#entrando.e-mergulho .en-palco{opacity:0;transform:scale(1.4);animation:en-mergulha .85s .38s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes en-escurece{to{opacity:1}}
+@keyframes en-mergulha{to{opacity:1;transform:none}}
+/* sem animação */
+#entrando.e-nenhuma{--atraso:.1s}
+#entrando.e-nenhuma .en-palco{opacity:0;animation:en-aparece .25s ease forwards}
+@keyframes en-aparece{to{opacity:1}}
+/* saindo (o jogo apareceu ou a pessoa voltou pro Overbox) */
+#entrando.sai{animation:en-sai .35s ease forwards}
+@keyframes en-sai{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){#entrando *{animation-duration:.01s!important;animation-delay:0s!important}}
+
+/* favoritos: marcador verde (fitinha de livro) pendurado no alto da capa; no botão, o marcador vazado ou cheio */
+.fav-bt.on{color:var(--accent);border-color:rgba(0,255,65,.45)}
+.fav-bt.on:hover{color:var(--accent)}
+.card .fav-mk{position:absolute;top:0;right:14px;width:22px;height:34px;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%)}
+.modo-fileira #v-biblioteca .card .fav-mk{width:calc(var(--cw) * .1);height:calc(var(--cw) * .155);right:calc(var(--cw) * .06)}
+
+/* menu de pausa > Controles: trocar teclas e botões (uma linha por botão do console: nome, tecla, botão do controle) */
+#pausa .pz-tc-ajuda{margin:0 0 14px 17px;font-size:14px;line-height:1.55;color:var(--soft)}
+#pausa .pz-tc-ajuda b{color:var(--accent);font-weight:700}
+#pausa .pz-tc-ajuda span{color:var(--muted);font-size:12.5px}
+#pausa .pz-tc-cab,#pausa .pz-tc{display:grid;grid-template-columns:1fr 92px 92px;align-items:center;column-gap:10px}
+#pausa .pz-tc-cab{padding:0 16px 6px 20px;font:700 11px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+#pausa .pz-tc-cab span+span{text-align:center}
+#pausa .pz-tc{padding:9px 16px 9px 17px;font:600 16px var(--display)}
+#pausa .pz-tc .bt{justify-self:center;min-width:44px;margin:0;text-align:center}
+#pausa .pz-tc.ouvindo{background:var(--raised);border-left-color:var(--accent)}
+#pausa .pz-tc.ouvindo .bt{background:var(--accent);color:var(--accent-ink);animation:pz-pisca 1s steps(2,end) infinite}
+@keyframes pz-pisca{50%{opacity:.45}}
+#pausa .pz-tc-nota{margin:12px 0 8px 17px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+
+/* menu de pausa > Imagem: nome da opção (botão; Enter ou → troca) e os valores em linha, o escolhido em verde */
+#pausa .pz-im{margin-bottom:4px}
+#pausa .pz-im-v{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px 20px}
+#pausa .pz-im-v span{padding:5px 10px;border:1px solid var(--line2);font:600 12.5px var(--body);color:var(--muted)}
+#pausa .pz-im-v span.on{border-color:var(--accent);color:var(--accent);background:rgba(0,255,65,.08)}

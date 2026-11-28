@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Overbox Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080a; --painel:#0f1216; --painel2:#151a20; --linha:#222830; --linha2:#2d343d;
+  --texto:#eef1f4; --suave:#b9c0c8; --apagado:#7c858f; --verde:#00ff41; --verde-tinta:#04140a; --verde-esc:#0d2a16;
+  --ruim:#ff6b5e; --ruim-esc:#2a1210; --aviso:#ffb84d;
+  --display:"Chakra Petch","Segoe UI",sans-serif; --corpo:"Manrope","Segoe UI",sans-serif; --mono:"JetBrains Mono",Consolas,monospace; --logo:Anton,Impact,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--texto);font:400 14.5px/1.5 var(--corpo)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+.hidden{display:none !important}
+.marca{font:400 30px/1 var(--logo);letter-spacing:.01em}
+.marca b{font-weight:400;color:var(--verde)}
+.marca small{font:600 13px var(--corpo);color:var(--apagado);margin-left:10px;letter-spacing:0}
+
+#entrada{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+#entrada form{width:100%;max-width:380px}
+#entrada .marca{margin-bottom:28px}
+#entrada p{color:var(--suave);margin-bottom:18px}
+.campo{width:100%;height:42px;padding:0 12px;background:var(--painel);border:1px solid var(--linha2);outline:none}
+.campo:focus{border-color:var(--verde)}
+textarea.campo{height:auto;min-height:90px;padding:10px 12px;resize:vertical;font:500 13px/1.5 var(--mono)}
+select.campo{appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--apagado) 50%),linear-gradient(135deg,var(--apagado) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.btn{height:40px;padding:0 16px;border:1px solid var(--linha2);background:var(--painel2);font-weight:600;white-space:nowrap}
+.btn:hover{border-color:var(--apagado)}
+.btn.prim{background:var(--verde);color:var(--verde-tinta);border-color:var(--verde)}
+.btn.ruim{color:var(--ruim);border-color:#4a2420}
+.btn.peq{height:32px;padding:0 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+#entrada .btn{width:100%;height:46px;margin-top:12px}
+.erro{color:var(--ruim);margin-top:12px;font-size:14px}
+
+header{display:flex;align-items:center;gap:24px;padding:16px 28px;border-bottom:1px solid var(--linha);flex-wrap:wrap}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav button{padding:8px 14px;color:var(--apagado);font-weight:600;border-bottom:2px solid transparent}
+nav button:hover{color:var(--texto)}
+nav button.on{color:var(--texto);border-bottom-color:var(--verde)}
+header .dir{margin-left:auto}
+main{padding:24px 28px 60px;max-width:1240px;margin:0 auto}
+h2{font:700 24px var(--display);margin-bottom:4px}
+.sub{color:var(--apagado);margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:24px}
+.card{background:var(--painel);border:1px solid var(--linha);padding:14px 16px}
+.card .n{font:700 28px/1.1 var(--display)}
+.card .r{color:var(--apagado);font-size:13px;margin-top:2px}
+.bloco{background:var(--painel);border:1px solid var(--linha);padding:18px;margin-bottom:18px}
+.bloco h3{font:700 16px var(--display);margin-bottom:10px}
+
+.barra{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+.barra .campo{height:40px}
+.barra .busca{flex:1;min-width:220px}
+.barra select.campo{width:auto;min-width:150px}
+.selecao{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--verde-esc);border:1px solid #1d5a2f;padding:8px 12px;margin-bottom:12px}
+.selecao b{margin-right:6px}
+table{width:100%;border-collapse:collapse;background:var(--painel);border:1px solid var(--linha)}
+th{text-align:left;font:600 12px var(--corpo);color:var(--apagado);padding:10px 12px;border-bottom:1px solid var(--linha);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--linha);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tr.marcado td{background:#0c1a11}
+td.email{font-weight:600;word-break:break-all}
+td.email small{display:block;font-weight:400;color:var(--apagado)}
+td.acoes{text-align:right;white-space:nowrap}
+td.acoes .btn{margin-left:4px}
+th.ck,td.ck{width:36px;padding-right:0}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--verde);cursor:pointer}
+.tag{display:inline-block;padding:1px 7px;font:600 12px var(--corpo);border:1px solid var(--linha2);color:var(--suave)}
+.tag.ok{color:var(--verde);border-color:#1d5a2f;background:var(--verde-esc)}
+.tag.ruim{color:var(--ruim);border-color:#4a2420;background:var(--ruim-esc)}
+.tag.aviso{color:var(--aviso);border-color:#5a4520}
+.mono{font:500 12.5px var(--mono);color:var(--suave)}
+.pag{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:12px;color:var(--apagado);flex-wrap:wrap}
+.vazio{padding:30px;text-align:center;color:var(--apagado);background:var(--painel);border:1px solid var(--linha)}
+
+.plano{background:var(--painel);border:1px solid var(--linha);padding:18px;margin-bottom:16px}
+.plano .topo{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.plano .topo h3{font:700 18px var(--display)}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+label.l{display:block;font-weight:600;font-size:13px;color:var(--suave);margin-bottom:6px}
+.escolha{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.escolha button{padding:6px 12px;border:1px solid var(--linha2);background:var(--painel2);font-weight:600;font-size:13px}
+.escolha button.on{border-color:var(--verde);color:var(--verde)}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 14px;max-height:260px;overflow:auto;padding:10px;border:1px solid var(--linha);background:var(--bg);margin-bottom:12px}
+.lista label{display:flex;gap:8px;align-items:center;font-size:13.5px;cursor:pointer}
+
+.log{background:var(--painel);border:1px solid var(--linha)}
+.log details{border-bottom:1px solid var(--linha)}
+.log details:last-child{border-bottom:0}
+.log summary{padding:10px 14px;cursor:pointer;display:flex;gap:14px;flex-wrap:wrap;list-style:none}
+.log summary::-webkit-details-marker{display:none}
+.log pre{padding:12px 14px;background:var(--bg);font:500 12px/1.5 var(--mono);overflow:auto;max-height:340px;color:var(--suave)}
+
+.fundo{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.janela{width:100%;max-width:540px;background:var(--painel);border:1px solid var(--linha2);padding:22px;max-height:calc(100vh - 32px);overflow:auto}
+.janela h3{font:700 20px var(--display);margin-bottom:6px}
+.janela .sub{margin-bottom:16px}
+.janela .linha{margin-bottom:14px}
+.janela .fim{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap}
+.conta-n{font:600 13px var(--mono);color:var(--apagado);margin-top:6px}
+nav .cont{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;background:var(--verde);color:var(--verde-tinta);font:700 12px/18px var(--corpo);text-align:center}
+.link-pub{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 14px}
+.link-pub .mono{flex:1;min-width:200px;word-break:break-all}
+#aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--painel2);border:1px solid var(--linha2);padding:10px 16px;z-index:20;max-width:calc(100vw - 32px)}
+
+@media (max-width:820px){
+  header{padding:12px 16px;gap:12px}
+  main{padding:16px 16px 60px}
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  table{border:0;background:none}
+  tr{background:var(--painel);border:1px solid var(--linha);margin-bottom:10px;padding:6px 0;position:relative}
+  td{border:0;padding:3px 14px}
+  td.ck{position:absolute;right:6px;top:8px;width:auto}
+  td.email{padding-right:40px}
+  td.acoes{text-align:left;white-space:normal;padding-top:8px}
+  td.acoes .btn{margin:0 6px 6px 0}
+}
+</style>
+</head>
+<body>
+
+<div id="entrada">
+  <form id="f-entrar">
+    <div class="marca">OVER<b>BOX</b><small>admin</small></div>
+    <p>Digite a senha do painel.</p>
+    <input class="campo" id="senha" type="password" autocomplete="current-password" placeholder="Senha" style="height:46px">
+    <button class="btn prim" type="submit" id="b-entrar">Entrar</button>
+    <p class="erro hidden" id="e-entrar"></p>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <header>
+    <div class="marca">OVER<b>BOX</b><small>admin</small></div>
+    <nav>
+      <button data-aba="clientes" class="on">Clientes</button>
+      <button data-aba="prevenda">Pré-venda <span class="cont hidden" id="pre-n"></span></button>
+      <button data-aba="pedidos">Pedidos <span class="cont hidden" id="ped-n"></span></button>
+      <button data-aba="planos">Planos</button>
+      <button data-aba="vendas">Vendas</button>
+      <button data-aba="config">Senha</button>
+    </nav>
+    <button class="btn peq dir" id="b-sair">Sair</button>
+  </header>
+  <main>
+    <section data-tela="clientes">
+      <div class="cards" id="cards"></div>
+      <div class="barra">
+        <input class="campo busca" id="busca" placeholder="Buscar por email, nome ou pedido" autocomplete="off">
+        <select class="campo" id="f-status"><option value="">Todas as situações</option><option value="ativa">Ativas</option><option value="inativa">Sem acesso</option></select>
+        <select class="campo" id="f-plano"><option value="">Todos os planos</option></select>
+      </div>
+      <div class="barra">
+        <button class="btn prim" id="b-novo">Liberar acesso</button>
+        <button class="btn" id="b-massa">Liberar em massa</button>
+        <button class="btn" id="b-exportar">Exportar lista</button>
+      </div>
+      <div class="selecao hidden" id="selecao">
+        <b id="sel-n"></b>
+        <button class="btn peq" data-m="ativar">Liberar acesso</button>
+        <button class="btn peq ruim" data-m="bloquear">Remover acesso</button>
+        <button class="btn peq" data-m="resetar_pc">Liberar troca de PC</button>
+        <select class="campo" id="m-plano" style="width:auto;height:32px;font-size:13px"><option value="">Mudar plano...</option></select>
+        <button class="btn peq ruim" data-m="remover">Apagar</button>
+        <button class="btn peq" id="sel-limpar">Desmarcar</button>
+      </div>
+      <div id="tabela"></div>
+      <div class="pag" id="pag"></div>
+    </section>
+
+    <section data-tela="prevenda" class="hidden">
+      <h2>Lista da pré-venda</h2>
+      <p class="sub">Quem deixou nome, email e WhatsApp na página de vendas pra ser avisado quando abrir. Exporte a lista pra disparar o aviso.</p>
+      <div class="cards" id="pre-cards"></div>
+      <div class="barra">
+        <input class="campo busca" id="pre-busca" placeholder="Buscar por nome, email ou WhatsApp" autocomplete="off">
+        <select class="campo" id="pre-plano"><option value="">Todos os planos</option><option value="avancado">Avançado</option><option value="basico">Básico</option><option value="sem">Não escolheu</option></select>
+        <button class="btn prim" id="pre-exportar">Exportar lista (.csv)</button>
+        <button class="btn" id="pre-copiar">Copiar WhatsApps</button>
+      </div>
+      <div class="selecao hidden" id="pre-sel">
+        <b id="pre-sel-n"></b>
+        <button class="btn peq ruim" id="pre-apagar">Apagar da lista</button>
+        <button class="btn peq" id="pre-limpar">Desmarcar</button>
+      </div>
+      <div id="pre-tabela"></div>
+    </section>
+
+    <section data-tela="pedidos" class="hidden">
+      <h2>Pedidos do Selecionados</h2>
+      <p class="sub">Quem deixou o email na página do Selecionados. Ninguém entra sozinho: só ganha acesso quem você liberar aqui.</p>
+      <div class="bloco link-pub">
+        <span class="mono" id="link-pub"></span>
+        <button class="btn peq" id="b-copiar">Copiar link</button>
+        <a class="btn peq" id="b-abrir" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--texto)">Abrir</a>
+      </div>
+      <div class="barra">
+        <select class="campo" id="ped-status"><option value="pendente">Esperando liberação</option><option value="liberado">Liberados</option><option value="recusado">Recusados</option><option value="">Todos</option></select>
+        <label class="l" style="margin:0 0 0 8px">Liberar no plano</label>
+        <select class="campo" id="ped-plano"></select>
+        <button class="btn prim" id="b-ped-todos">Liberar todos que estão esperando</button>
+      </div>
+      <div class="selecao hidden" id="ped-sel">
+        <b id="ped-sel-n"></b>
+        <button class="btn peq" data-p="liberar">Liberar</button>
+        <button class="btn peq ruim" data-p="recusar">Recusar</button>
+        <button class="btn peq ruim" data-p="apagar">Apagar da lista</button>
+        <button class="btn peq" id="ped-limpar">Desmarcar</button>
+      </div>
+      <div id="ped-tabela"></div>
+    </section>
+
+    <section data-tela="planos" class="hidden">
+      <h2>Planos</h2><p class="sub">O que cada plano libera no app. Plano que não está à venda continua valendo pra quem já tem. O app pega as mudanças na próxima vez que abrir.</p>
+      <div id="planos"></div>
+      <button class="btn" id="b-novo-plano">Criar plano</button>
+    </section>
+
+    <section data-tela="vendas" class="hidden">
+      <h2>Vendas</h2><p class="sub">Os últimos 100 avisos que o checkout mandou. Clique num deles pra ver tudo o que veio.</p>
+      <div class="log" id="log"></div>
+    </section>
+
+    <section data-tela="config" class="hidden">
+      <h2>Senha do painel</h2><p class="sub">Use pelo menos 8 caracteres.</p>
+      <div class="bloco" style="max-width:420px">
+        <form id="f-senha">
+          <div class="linha"><label class="l" for="nova">Senha nova</label><input class="campo" id="nova" type="password" autocomplete="new-password"></div>
+          <div class="linha" style="margin-top:12px"><label class="l" for="nova2">Repita a senha nova</label><input class="campo" id="nova2" type="password" autocomplete="new-password"></div>
+          <button class="btn prim" style="margin-top:16px" type="submit">Trocar senha</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="fundo hidden" id="janela"><div class="janela" id="janela-c"></div></div>
+<div id="aviso" class="hidden"></div>
+
+<script>
+const SUPA = "https://tsqvltxgygkczstqohds.supabase.co/rest/v1/rpc/overbox_admin";
+const CHAVE = "sb_publishable_vyrtLl6D9LfUN0iI1HtQeQ_-Gi2Il_t";
+// le o catalogo do mesmo endereco do painel (o R2 nao libera leitura de outro dominio)
+const R2 = location.protocol.startsWith("http") ? location.origin + "/" : "https://overbox.overisestore.com.br/";
+const POR_PAG = 50;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const data = (d) => d ? new Date(d).toLocaleDateString("pt-BR") : "";
+const dataHora = (d) => d ? new Date(d).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) : "";
+const fmt = (n) => Number(n || 0).toLocaleString("pt-BR");
+let senha = "", planos = [], pagina = 0, itens = [], catalogos = null;
+const marcados = new Set();
+const guardar = { ler() { try { return sessionStorage.getItem("ob_senha") || ""; } catch { return ""; } }, por(v) { try { v ? sessionStorage.setItem("ob_senha", v) : sessionStorage.removeItem("ob_senha"); } catch {} } };
+const nomePlano = (id) => (planos.find((p) => p.id === id) || {}).nome || id;
+
+async function api(acao, dados = {}) {
+  const r = await fetch(SUPA, { method: "POST", headers: { apikey: CHAVE, Authorization: "Bearer " + CHAVE, "Content-Type": "application/json" },
+    body: JSON.stringify({ p_senha: senha, p_acao: acao, p_dados: dados }) });
+  if (!r.ok) throw new Error("o servidor respondeu " + r.status);
+  const j = await r.json();
+  if (!j.ok && j.erro === "senha") { sair(); throw new Error("Senha errada"); }
+  return j;
+}
+function aviso(t) { const a = $("#aviso"); a.textContent = t; a.classList.remove("hidden"); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.add("hidden"), 3500); }
+function abrirJanela(html) { $("#janela-c").innerHTML = html; $("#janela").classList.remove("hidden"); const c = $("#janela-c input:not([readonly]), #janela-c textarea, #janela-c select"); if (c) c.focus(); }
+function fecharJanela() { $("#janela").classList.add("hidden"); }
+$("#janela").addEventListener("mousedown", (e) => { if (e.target.id === "janela") fecharJanela(); });
+addEventListener("keydown", (e) => { if (e.key === "Escape") fecharJanela(); });
+const falhou = (e) => aviso("Deu erro: " + e.message);
+
+// ---------- entrada ----------
+$("#f-entrar").addEventListener("submit", async (e) => {
+  e.preventDefault(); senha = $("#senha").value; const b = $("#b-entrar"); b.disabled = true; $("#e-entrar").classList.add("hidden");
+  try { await entrar(); } catch (er) { $("#e-entrar").textContent = er.message === "Senha errada" ? "Senha errada." : "Não deu pra conectar: " + er.message; $("#e-entrar").classList.remove("hidden"); }
+  b.disabled = false;
+});
+async function entrar() {
+  const r = await api("planos"); planos = r.itens;
+  guardar.por(senha);
+  const ops = planos.map((p) => `<option value="${esc(p.id)}">${esc(p.nome)}</option>`).join("");
+  $("#f-plano").innerHTML = `<option value="">Todos os planos</option>` + ops;
+  $("#m-plano").innerHTML = `<option value="">Mudar plano...</option>` + ops;
+  $("#entrada").classList.add("hidden"); $("#app").classList.remove("hidden");
+  aba("clientes");
+}
+function sair() { senha = ""; guardar.por(""); $("#app").classList.add("hidden"); $("#entrada").classList.remove("hidden"); $("#senha").value = ""; }
+$("#b-sair").onclick = sair;
+
+$$("nav button").forEach((b) => b.onclick = () => aba(b.dataset.aba));
+function aba(n) {
+  $$("nav button").forEach((b) => b.classList.toggle("on", b.dataset.aba === n));
+  $$("[data-tela]").forEach((s) => s.classList.toggle("hidden", s.dataset.tela !== n));
+  const f = { clientes: () => Promise.all([resumo(), listar(), contarPedidos(), contarPrevenda()]), prevenda: verPrevenda, pedidos: verPedidos, planos: verPlanos, vendas, config: async () => {} }[n];
+  f().catch(falhou);
+}
+
+// ---------- numeros ----------
+async function resumo() {
+  const r = await api("resumo");
+  const pp = Object.entries(r.por_plano || {}).map(([k, v]) => `<div class="card"><div class="n">${fmt(v)}</div><div class="r">${esc(nomePlano(k))}</div></div>`).join("");
+  $("#cards").innerHTML = `
+    <div class="card"><div class="n">${fmt(r.ativas)}</div><div class="r">Com acesso (de ${fmt(r.total)})</div></div>
+    <div class="card"><div class="n">${fmt(r.hoje)}</div><div class="r">Novos hoje</div></div>
+    <div class="card"><div class="n">${fmt(r.semana)}</div><div class="r">Novos em 7 dias</div></div>
+    <div class="card"><div class="n">${fmt(r.usando)}</div><div class="r">Abriram o app em 7 dias</div></div>${planos.length > 1 ? pp : ""}`;
+}
+
+// ---------- clientes ----------
+let buscaT;
+$("#busca").addEventListener("input", () => { clearTimeout(buscaT); buscaT = setTimeout(() => { pagina = 0; listar().catch(falhou); }, 300); });
+$("#f-status").onchange = $("#f-plano").onchange = () => { pagina = 0; listar().catch(falhou); };
+async function listar() {
+  const r = await api("listar", { busca: $("#busca").value.trim(), status: $("#f-status").value, plano: $("#f-plano").value, pagina, limite: POR_PAG });
+  itens = r.itens;
+  if (!itens.length) { $("#tabela").innerHTML = `<div class="vazio">Nenhum cliente${$("#busca").value || $("#f-status").value || $("#f-plano").value ? " com esse filtro" : " ainda"}.</div>`; $("#pag").innerHTML = ""; return; }
+  $("#tabela").innerHTML = `<table><thead><tr><th class="ck"><input type="checkbox" id="ck-todos" title="Marcar todos desta página"></th><th>Cliente</th><th>Plano</th><th>Acesso</th><th>PC</th><th>Desde</th><th>Último uso</th><th></th></tr></thead><tbody>${itens.map((c) => {
+    const vencida = c.expira_em && new Date(c.expira_em) < new Date();
+    const sit = c.status !== "ativa" ? `<span class="tag ruim">Sem acesso</span>` : vencida ? `<span class="tag aviso">Vencido</span>` : `<span class="tag ok">Liberado</span>`;
+    return `<tr data-email="${esc(c.email)}" class="${marcados.has(c.email) ? "marcado" : ""}">
+      <td class="ck"><input type="checkbox" class="ck" ${marcados.has(c.email) ? "checked" : ""}></td>
+      <td class="email">${esc(c.email)}${c.nome || c.obs ? `<small>${esc([c.nome, c.obs].filter(Boolean).join(" · "))}</small>` : ""}</td>
+      <td>${esc(nomePlano(c.plano))}${c.expira_em ? `<br><span class="mono">até ${data(c.expira_em)}</span>` : ""}</td>
+      <td>${sit}</td>
+      <td>${c.tem_pc ? "Travado" : `<span style="color:var(--apagado)">Livre</span>`}${c.trocas_pc ? `<br><span class="mono">${c.trocas_pc} troca${c.trocas_pc > 1 ? "s" : ""}</span>` : ""}</td>
+      <td class="mono">${data(c.criada_em)}</td>
+      <td class="mono">${dataHora(c.validada_em) || "nunca abriu"}</td>
+      <td class="acoes"><button class="btn peq" data-c="editar">Editar</button>${c.tem_pc ? `<button class="btn peq" data-c="pc">Trocar PC</button>` : ""}${c.status === "ativa" ? `<button class="btn peq ruim" data-c="remover">Remover acesso</button>` : `<button class="btn peq" data-c="liberar">Liberar acesso</button>`}</td></tr>`;
+  }).join("")}</tbody></table>`;
+  const paginas = Math.ceil(r.total / POR_PAG);
+  $("#pag").innerHTML = paginas > 1 ? `<button class="btn peq" id="p-ant" ${pagina ? "" : "disabled"}>Anterior</button><span>Página ${pagina + 1} de ${paginas} (${fmt(r.total)} clientes)</span><button class="btn peq" id="p-prox" ${pagina + 1 < paginas ? "" : "disabled"}>Próxima</button>` : `<span>${fmt(r.total)} cliente${r.total > 1 ? "s" : ""}</span>`;
+  const a = $("#p-ant"), p = $("#p-prox"); if (a) a.onclick = () => { pagina--; listar().catch(falhou); }; if (p) p.onclick = () => { pagina++; listar().catch(falhou); };
+  atualizarSelecao();
+}
+const recarregar = () => Promise.all([resumo(), listar()]).catch(falhou);
+
+// marcar varios
+$("#tabela").addEventListener("change", (e) => {
+  if (e.target.id === "ck-todos") { itens.forEach((c) => e.target.checked ? marcados.add(c.email) : marcados.delete(c.email)); $$("#tabela input.ck").forEach((i) => { i.checked = e.target.checked; i.closest("tr").classList.toggle("marcado", e.target.checked); }); }
+  else if (e.target.classList.contains("ck")) { const tr = e.target.closest("tr"); e.target.checked ? marcados.add(tr.dataset.email) : marcados.delete(tr.dataset.email); tr.classList.toggle("marcado", e.target.checked); }
+  atualizarSelecao();
+});
+function atualizarSelecao() {
+  $("#selecao").classList.toggle("hidden", !marcados.size);
+  $("#sel-n").textContent = marcados.size + (marcados.size === 1 ? " marcado" : " marcados");
+  const t = $("#ck-todos"); if (t) t.checked = itens.length && itens.every((c) => marcados.has(c.email));
+}
+$("#sel-limpar").onclick = () => { marcados.clear(); listar().catch(falhou); };
+async function emMassa(op, extra = {}) {
+  const emails = [...marcados], n = emails.length;
+  const msg = { ativar: `Liberar o acesso de ${n} cliente(s)?`, bloquear: `Remover o acesso de ${n} cliente(s)? O app para de abrir os jogos pra eles.`,
+    resetar_pc: `Liberar a troca de PC de ${n} cliente(s)?`, remover: `Apagar ${n} cliente(s) de vez? Pra só tirar o acesso, use Remover acesso.`,
+    plano: `Mudar ${n} cliente(s) pro ${nomePlano(extra.plano)}?` }[op];
+  if (!confirm(msg)) return false;
+  const r = await api("massa", { op, emails, ...extra });
+  if (!r.ok) { aviso("Não deu certo."); return false; }
+  aviso(`Pronto: ${r.n} cliente(s) atualizado(s).`); marcados.clear(); recarregar(); return true;
+}
+$$("#selecao [data-m]").forEach((b) => b.onclick = () => emMassa(b.dataset.m).catch(falhou));
+$("#m-plano").onchange = (e) => { const p = e.target.value; e.target.value = ""; if (p) emMassa("plano", { plano: p }).catch(falhou); };
+
+// acoes de uma linha
+$("#tabela").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-c]"); if (!b) return;
+  const email = b.closest("tr").dataset.email, c = itens.find((x) => x.email === email);
+  try {
+    if (b.dataset.c === "editar") return formCliente(c);
+    if (b.dataset.c === "pc") {
+      if (!confirm("Liberar a troca de PC de " + email + "?\nO próximo PC que entrar com esse email fica com o acesso.")) return;
+      await api("resetar_pc", { email }); aviso("Pronto: " + email + " pode entrar em outro PC."); recarregar();
+    }
+    if (b.dataset.c === "remover") {
+      if (!confirm("Remover o acesso de " + email + "?\nO app para de abrir os jogos pra essa conta. Dá pra liberar de novo depois.")) return;
+      await api("salvar", { ...c, status: "inativa" }); aviso("Acesso removido."); recarregar();
+    }
+    if (b.dataset.c === "liberar") { await api("salvar", { ...c, status: "ativa" }); aviso("Acesso liberado."); recarregar(); }
+  } catch (er) { falhou(er); }
+});
+$("#b-novo").onclick = () => formCliente(null);
+function formCliente(c) {
+  const novo = !c; c = c || { plano: (planos.find((p) => p.ativo) || planos[0] || {}).id, status: "ativa" };
+  abrirJanela(`<h3>${novo ? "Liberar acesso" : "Editar cliente"}</h3><p class="sub">${novo ? "A pessoa entra no app com esse email." : esc(c.email)}</p>
+    <form id="f-cli">
+      ${novo ? `<div class="linha"><label class="l">Email</label><input class="campo" name="email" type="email" required></div>` : `<input type="hidden" name="email" value="${esc(c.email)}">`}
+      <div class="linha"><label class="l">Nome (opcional)</label><input class="campo" name="nome" value="${esc(c.nome || "")}"></div>
+      <div class="grade" style="margin:0 0 14px">
+        <div><label class="l">Plano</label><select class="campo" name="plano">${planos.map((p) => `<option value="${esc(p.id)}" ${p.id === c.plano ? "selected" : ""}>${esc(p.nome)}${p.ativo ? "" : " (fora da venda)"}</option>`).join("")}</select></div>
+        <div><label class="l">Acesso</label><select class="campo" name="status"><option value="ativa" ${c.status === "ativa" ? "selected" : ""}>Liberado</option><option value="inativa" ${c.status !== "ativa" ? "selected" : ""}>Sem acesso</option></select></div>
+      </div>
+      <div class="linha"><label class="l">Acesso até (vazio = pra sempre)</label><input class="campo" name="expira_em" type="date" value="${c.expira_em ? c.expira_em.slice(0, 10) : ""}"></div>
+      <div class="linha"><label class="l">Observação</label><textarea class="campo" name="obs" style="font-family:var(--corpo);font-size:14px">${esc(c.obs || "")}</textarea></div>
+      ${novo ? "" : `<p class="conta-n">Pedido: ${esc(c.order_id || "nenhum")} · desde ${data(c.criada_em)}</p>`}
+      <div class="fim">${novo ? "" : `<button type="button" class="btn ruim" id="b-apagar" style="margin-right:auto">Apagar</button>`}<button type="button" class="btn" onclick="fecharJanela()">Cancelar</button><button class="btn prim" type="submit">Salvar</button></div>
+    </form>`);
+  $("#f-cli").onsubmit = async (e) => {
+    e.preventDefault(); const f = Object.fromEntries(new FormData(e.target));
+    if (f.expira_em) f.expira_em = f.expira_em + "T23:59:59-03:00";
+    try { const r = await api("salvar", f); if (!r.ok) return aviso("Email inválido."); fecharJanela(); aviso(novo ? "Acesso liberado." : "Salvo."); recarregar(); } catch (er) { falhou(er); }
+  };
+  const ap = $("#b-apagar");
+  if (ap) ap.onclick = async () => { if (!confirm("Apagar " + c.email + " de vez? Pra só tirar o acesso, use Remover acesso.")) return; await api("apagar", { email: c.email }).catch(falhou); fecharJanela(); aviso("Apagado."); recarregar(); };
+}
+
+// liberar em massa: cola uma lista de emails
+$("#b-massa").onclick = () => {
+  abrirJanela(`<h3>Liberar em massa</h3><p class="sub">Cole os emails, um por linha (ou separados por vírgula). Quem já existe tem o acesso liberado de novo.</p>
+    <form id="f-massa">
+      <div class="linha"><textarea class="campo" name="emails" rows="9" placeholder="cliente1@email.com&#10;cliente2@email.com"></textarea><p class="conta-n" id="massa-n">0 emails</p></div>
+      <div class="grade" style="margin:0 0 14px">
+        <div><label class="l">Plano</label><select class="campo" name="plano">${planos.map((p) => `<option value="${esc(p.id)}" ${p.ativo && p.ordem === Math.max(...planos.map((x) => x.ordem)) ? "selected" : ""}>${esc(p.nome)}</option>`).join("")}</select></div>
+        <div><label class="l">Observação (opcional)</label><input class="campo" name="obs" placeholder="Ex: sorteio, parceria"></div>
+      </div>
+      <div class="fim"><button type="button" class="btn" onclick="fecharJanela()">Cancelar</button><button class="btn prim" type="submit">Liberar</button></div>
+    </form>`);
+  const ler = () => [...new Set($("#f-massa textarea").value.toLowerCase().split(/[\s,;]+/).map((x) => x.trim()).filter((x) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x)))];
+  $("#f-massa textarea").oninput = () => { const n = ler().length; $("#massa-n").textContent = n + (n === 1 ? " email válido" : " emails válidos"); };
+  $("#f-massa").onsubmit = async (e) => {
+    e.preventDefault(); const emails = ler(); if (!emails.length) return aviso("Nenhum email válido na lista.");
+    const f = Object.fromEntries(new FormData(e.target));
+    try { const r = await api("liberar_massa", { emails, plano: f.plano, obs: f.obs.trim() }); fecharJanela(); aviso(`Pronto: ${r.n} acesso(s) liberado(s).`); recarregar(); } catch (er) { falhou(er); }
+  };
+};
+
+// exportar (planilha .csv)
+$("#b-exportar").onclick = async () => {
+  try {
+    const r = await api("exportar");
+    const cab = ["email", "nome", "plano", "acesso", "pc_travado", "desde", "ultimo_uso", "acesso_ate", "pedido", "obs"];
+    const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const linhas = r.itens.map((c) => [c.email, c.nome, nomePlano(c.plano), c.status === "ativa" ? "liberado" : "sem acesso", c.tem_pc ? "sim" : "nao", data(c.criada_em), dataHora(c.validada_em), data(c.expira_em), c.order_id, c.obs].map(q).join(";"));
+    const blob = new Blob(["﻿" + [cab.join(";"), ...linhas].join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "overbox-clientes-" + new Date().toISOString().slice(0, 10) + ".csv"; a.click();
+    aviso(`${r.itens.length} clientes exportados.`);
+  } catch (er) { falhou(er); }
+};
+
+// ---------- lista da pre-venda ----------
+const PREVENDA = SUPA.replace("overbox_admin", "overbox_admin_prevenda");
+const NOME_PLANO_PRE = { avancado: "Avançado", basico: "Básico", combo: "Overbox + Overise", sem: "Não escolheu" };
+const preMarcados = new Set();
+let preItens = [];
+async function apiPre(acao, dados = {}) {
+  const r = await fetch(PREVENDA, { method: "POST", headers: { apikey: CHAVE, Authorization: "Bearer " + CHAVE, "Content-Type": "application/json" },
+    body: JSON.stringify({ p_senha: senha, p_acao: acao, p_dados: dados }) });
+  if (r.status === 404) throw new Error("falta rodar o overbox_prevenda.sql no Supabase");
+  if (!r.ok) throw new Error("o servidor respondeu " + r.status);
+  const j = await r.json();
+  if (!j.ok && j.erro === "senha") { sair(); throw new Error("Senha errada"); }
+  return j;
+}
+const zapLink = (w) => { const d = String(w || "").replace(/\D/g, ""); if (d.length < 10) return esc(w || ""); const n = d.length <= 11 ? "55" + d : d;
+  const f = d.length === 11 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : d.length === 10 ? `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}` : d;
+  return `<a href="https://wa.me/${n}" target="_blank" rel="noopener" style="color:var(--verde)">${esc(f)}</a>`; };
+async function contarPrevenda() { try { const r = await apiPre("resumo"); const b = $("#pre-n"); b.textContent = fmt(r.hoje); b.classList.toggle("hidden", !r.hoje); } catch {} }
+async function verPrevenda() {
+  const [r, l] = await Promise.all([apiPre("resumo"), apiPre("listar", { busca: $("#pre-busca").value.trim(), plano: $("#pre-plano").value })]);
+  const pp = r.por_plano || {}, po = Object.entries(r.por_origem || {});
+  $("#pre-cards").innerHTML = `
+    <div class="card"><div class="n">${fmt(r.total)}</div><div class="r">Na lista</div></div>
+    <div class="card"><div class="n">${fmt(r.hoje)}</div><div class="r">Entraram hoje</div></div>
+    <div class="card"><div class="n">${fmt(r.semana)}</div><div class="r">Em 7 dias</div></div>
+    ${["avancado", "basico"].map((k) => `<div class="card"><div class="n">${fmt(pp[k] || 0)}</div><div class="r">${NOME_PLANO_PRE[k]}</div></div>`).join("")}
+    ${po.length ? `<div class="card" style="grid-column:span 2"><div class="r" style="margin-bottom:6px">De onde vieram</div>${po.map(([o, n]) => `<span class="tag" style="margin:0 6px 6px 0">${esc(o)} · ${fmt(n)}</span>`).join("")}</div>` : ""}`;
+  const b = $("#pre-n"); b.textContent = fmt(r.hoje); b.classList.toggle("hidden", !r.hoje);
+  preItens = l.itens;
+  for (const e of [...preMarcados]) if (!preItens.some((p) => p.email === e)) preMarcados.delete(e);
+  if (!preItens.length) { $("#pre-tabela").innerHTML = `<div class="vazio">Ninguém na lista${$("#pre-busca").value || $("#pre-plano").value ? " com esse filtro" : " ainda"}.</div>`; preSel(); return; }
+  $("#pre-tabela").innerHTML = `<table><thead><tr><th class="ck"><input type="checkbox" id="pre-todos"></th><th>Pessoa</th><th>WhatsApp</th><th>Plano</th><th>Veio de</th><th>Entrou em</th></tr></thead><tbody>${preItens.map((p) => `
+    <tr data-email="${esc(p.email)}" class="${preMarcados.has(p.email) ? "marcado" : ""}">
+      <td class="ck"><input type="checkbox" class="ck" ${preMarcados.has(p.email) ? "checked" : ""}></td>
+      <td class="email">${esc(p.email)}${p.nome ? `<small>${esc(p.nome)}</small>` : ""}</td>
+      <td>${zapLink(p.whatsapp)}</td>
+      <td>${esc(NOME_PLANO_PRE[p.plano || "sem"] || p.plano)}</td>
+      <td class="mono">${esc((p.origem && (p.origem.utm_source || "")) || "direto")}${p.origem && p.origem.utm_campaign ? `<br>${esc(p.origem.utm_campaign)}` : ""}</td>
+      <td class="mono">${dataHora(p.criado_em)}</td>
+    </tr>`).join("")}</tbody></table>${preItens.length >= 500 ? `<p class="conta-n">Mostrando as 500 mais recentes. Use a busca ou exporte a lista inteira.</p>` : ""}`;
+  preSel();
+}
+function preSel() {
+  $("#pre-sel").classList.toggle("hidden", !preMarcados.size);
+  $("#pre-sel-n").textContent = preMarcados.size + (preMarcados.size === 1 ? " marcado" : " marcados");
+  const t = $("#pre-todos"); if (t) t.checked = preItens.length && preItens.every((p) => preMarcados.has(p.email));
+}
+let preBuscaT;
+$("#pre-busca").addEventListener("input", () => { clearTimeout(preBuscaT); preBuscaT = setTimeout(() => verPrevenda().catch(falhou), 300); });
+$("#pre-plano").onchange = () => verPrevenda().catch(falhou);
+$("#pre-limpar").onclick = () => { preMarcados.clear(); verPrevenda().catch(falhou); };
+$("#pre-apagar").onclick = async () => {
+  const emails = [...preMarcados]; if (!confirm(`Apagar ${emails.length} pessoa(s) da lista da pré-venda?`)) return;
+  try { const r = await apiPre("apagar", { emails }); aviso(`Pronto: ${r.n} apagada(s).`); preMarcados.clear(); verPrevenda(); } catch (er) { falhou(er); }
+};
+$("#pre-tabela").addEventListener("change", (e) => {
+  if (e.target.id === "pre-todos") { preItens.forEach((p) => e.target.checked ? preMarcados.add(p.email) : preMarcados.delete(p.email)); $$("#pre-tabela input.ck").forEach((i) => { i.checked = e.target.checked; i.closest("tr").classList.toggle("marcado", e.target.checked); }); }
+  else if (e.target.classList.contains("ck")) { const tr = e.target.closest("tr"); e.target.checked ? preMarcados.add(tr.dataset.email) : preMarcados.delete(tr.dataset.email); tr.classList.toggle("marcado", e.target.checked); }
+  preSel();
+});
+$("#pre-exportar").onclick = async () => {
+  try {
+    const r = await apiPre("exportar", { busca: $("#pre-busca").value.trim(), plano: $("#pre-plano").value });
+    const cab = ["nome", "email", "whatsapp", "plano", "utm_source", "utm_campaign", "utm_content", "entrou_em"];
+    const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const linhas = r.itens.map((p) => [p.nome, p.email, p.whatsapp ? (String(p.whatsapp).length <= 11 ? "55" : "") + p.whatsapp : "", NOME_PLANO_PRE[p.plano || "sem"], (p.origem || {}).utm_source, (p.origem || {}).utm_campaign, (p.origem || {}).utm_content, dataHora(p.criado_em)].map(q).join(";"));
+    const blob = new Blob(["﻿" + [cab.join(";"), ...linhas].join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "overbox-prevenda-" + new Date().toISOString().slice(0, 10) + ".csv"; a.click();
+    aviso(`${r.itens.length} pessoas exportadas.`);
+  } catch (er) { falhou(er); }
+};
+$("#pre-copiar").onclick = async () => {
+  try {
+    const r = await apiPre("exportar", { busca: $("#pre-busca").value.trim(), plano: $("#pre-plano").value });
+    const nums = [...new Set(r.itens.map((p) => String(p.whatsapp || "")).filter((w) => w.length >= 10).map((w) => (w.length <= 11 ? "55" : "") + w))];
+    await navigator.clipboard.writeText(nums.join("\n"));
+    aviso(`${nums.length} números copiados (um por linha, com 55 na frente).`);
+  } catch (er) { falhou(er); }
+};
+
+// ---------- pedidos do Selecionados ----------
+const PEDIDOS = SUPA.replace("overbox_admin", "overbox_admin_pedidos");
+const LINK_PUB = "https://overbox.overisestore.com.br/selecionados";
+const pedMarcados = new Set();
+let pedItens = [];
+async function apiPed(acao, dados = {}) {
+  const r = await fetch(PEDIDOS, { method: "POST", headers: { apikey: CHAVE, Authorization: "Bearer " + CHAVE, "Content-Type": "application/json" },
+    body: JSON.stringify({ p_senha: senha, p_acao: acao, p_dados: dados }) });
+  if (r.status === 404) throw new Error("falta rodar o overbox_pedidos.sql no Supabase");
+  if (!r.ok) throw new Error("o servidor respondeu " + r.status);
+  const j = await r.json();
+  if (!j.ok && j.erro === "senha") { sair(); throw new Error("Senha errada"); }
+  return j;
+}
+function marcarPendentes(n) { const b = $("#ped-n"); b.textContent = n; b.classList.toggle("hidden", !n); }
+async function contarPedidos() { try { marcarPendentes((await apiPed("listar", { status: "pendente" })).pendentes); } catch {} }
+async function verPedidos() {
+  $("#link-pub").textContent = LINK_PUB; $("#b-abrir").href = LINK_PUB;
+  if (!$("#ped-plano").options.length) {
+    $("#ped-plano").innerHTML = planos.map((p) => `<option value="${esc(p.id)}">${esc(p.nome)}</option>`).join("");
+    $("#ped-plano").value = planos.some((p) => p.id === "selecionados") ? "selecionados" : (planos.find((p) => p.ativo) || planos[0] || {}).id;
+  }
+  const r = await apiPed("listar", { status: $("#ped-status").value });
+  pedItens = r.itens; marcarPendentes(r.pendentes);
+  $("#b-ped-todos").disabled = !r.pendentes;
+  $("#b-ped-todos").textContent = r.pendentes ? `Liberar os ${fmt(r.pendentes)} que estão esperando` : "Ninguém esperando";
+  for (const e of [...pedMarcados]) if (!pedItens.some((p) => p.email === e)) pedMarcados.delete(e);
+  if (!pedItens.length) { $("#ped-tabela").innerHTML = `<div class="vazio">Nenhum pedido aqui${$("#ped-status").value === "pendente" ? ". Mande o link pro pessoal." : "."}</div>`; pedSel(); return; }
+  const tag = { pendente: `<span class="tag aviso">Esperando</span>`, liberado: `<span class="tag ok">Liberado</span>`, recusado: `<span class="tag ruim">Recusado</span>` };
+  const zap = (c) => { const d = String(c || "").replace(/\D/g, ""); return d.length >= 10 ? `<a href="https://wa.me/${d.length <= 11 ? "55" + d : d}" target="_blank" rel="noopener" style="color:var(--verde)">${esc(c)}</a>` : esc(c || ""); };
+  $("#ped-tabela").innerHTML = `<table><thead><tr><th class="ck"><input type="checkbox" id="ped-todos"></th><th>Pessoa</th><th>WhatsApp</th><th>Situação</th><th>Pediu em</th><th></th></tr></thead><tbody>${pedItens.map((p) => `
+    <tr data-email="${esc(p.email)}" class="${pedMarcados.has(p.email) ? "marcado" : ""}">
+      <td class="ck"><input type="checkbox" class="ck" ${pedMarcados.has(p.email) ? "checked" : ""}></td>
+      <td class="email">${esc(p.email)}${p.nome ? `<small>${esc(p.nome)}</small>` : ""}</td>
+      <td>${zap(p.contato)}</td>
+      <td>${tag[p.status] || esc(p.status)}</td>
+      <td class="mono">${dataHora(p.criado_em)}</td>
+      <td class="acoes">${p.status !== "liberado" ? `<button class="btn peq" data-u="liberar">Liberar</button>` : ""}${p.status === "pendente" ? `<button class="btn peq ruim" data-u="recusar">Recusar</button>` : ""}</td>
+    </tr>`).join("")}</tbody></table>`;
+  pedSel();
+}
+function pedSel() {
+  $("#ped-sel").classList.toggle("hidden", !pedMarcados.size);
+  $("#ped-sel-n").textContent = pedMarcados.size + (pedMarcados.size === 1 ? " marcado" : " marcados");
+  const t = $("#ped-todos"); if (t) t.checked = pedItens.length && pedItens.every((p) => pedMarcados.has(p.email));
+}
+async function acaoPedidos(acao, emails) {
+  const n = emails ? emails.length : 0, plano = $("#ped-plano").value;
+  const msg = { liberar: `Liberar o acesso de ${n} pessoa(s) no ${nomePlano(plano)}?`, recusar: `Recusar ${n} pedido(s)? A pessoa não ganha acesso.`,
+    apagar: `Apagar ${n} pedido(s) da lista? Quem já foi liberado continua com acesso.`, liberar_pendentes: `Liberar todo mundo que está esperando no ${nomePlano(plano)}?` }[acao];
+  if (!confirm(msg)) return;
+  const r = await apiPed(acao, { emails: emails || [], plano });
+  if (!r.ok) return aviso("Não deu certo.");
+  aviso(acao.startsWith("liberar") ? `Pronto: ${r.n} acesso(s) liberado(s).` : `Pronto: ${r.n} pedido(s) atualizado(s).`);
+  pedMarcados.clear(); verPedidos().catch(falhou);
+}
+$("#ped-status").onchange = () => { pedMarcados.clear(); verPedidos().catch(falhou); };
+$("#b-ped-todos").onclick = () => acaoPedidos("liberar_pendentes").catch(falhou);
+$("#ped-limpar").onclick = () => { pedMarcados.clear(); verPedidos().catch(falhou); };
+$$("#ped-sel [data-p]").forEach((b) => b.onclick = () => acaoPedidos(b.dataset.p, [...pedMarcados]).catch(falhou));
+$("#b-copiar").onclick = () => navigator.clipboard.writeText(LINK_PUB).then(() => aviso("Link copiado."), () => aviso(LINK_PUB));
+$("#ped-tabela").addEventListener("change", (e) => {
+  if (e.target.id === "ped-todos") { pedItens.forEach((p) => e.target.checked ? pedMarcados.add(p.email) : pedMarcados.delete(p.email)); $$("#ped-tabela input.ck").forEach((i) => { i.checked = e.target.checked; i.closest("tr").classList.toggle("marcado", e.target.checked); }); }
+  else if (e.target.classList.contains("ck")) { const tr = e.target.closest("tr"); e.target.checked ? pedMarcados.add(tr.dataset.email) : pedMarcados.delete(tr.dataset.email); tr.classList.toggle("marcado", e.target.checked); }
+  pedSel();
+});
+$("#ped-tabela").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-u]"); if (!b) return;
+  acaoPedidos(b.dataset.u, [b.closest("tr").dataset.email]).catch(falhou);
+});
+
+// ---------- planos ----------
+async function carregarCatalogos() {
+  if (catalogos) return catalogos;
+  const [n, r] = await Promise.all([fetch(R2 + "catalogo.json?x=" + Date.now()).then((x) => x.json()).catch(() => ({ jogos: [] })),
+                                    fetch(R2 + "retro/retro.json?x=" + Date.now()).then((x) => x.json()).catch(() => ({ consoles: [] }))]);
+  catalogos = { nativos: (n.jogos || []).map((j) => [j.id, j.nome + (j.plataforma ? " (" + j.plataforma + ")" : "")]),
+                retro: (r.consoles || []).map((c) => [c.id, c.nome + " (" + fmt((c.jogos || []).length) + ")"]) };
+  return catalogos;
+}
+async function verPlanos() {
+  const [r, cat] = await Promise.all([api("planos"), carregarCatalogos()]);
+  planos = r.itens;
+  $("#planos").innerHTML = planos.map((p) => cartaoPlano(p, cat)).join("");
+}
+function parteRegra(p, tipo, titulo, itensL) {
+  const v = (p.regras || {})[tipo], modo = v === "todos" || v === undefined ? "todos" : Array.isArray(v) && v.length ? "alguns" : "nenhum";
+  const tem = new Set(Array.isArray(v) ? v : []);
+  return `<div class="regra" data-tipo="${tipo}"><label class="l">${titulo}</label>
+    <div class="escolha">${[["todos", "Todos"], ["alguns", "Só os marcados"], ["nenhum", "Nenhum"]].map(([k, t]) => `<button type="button" data-modo="${k}" class="${modo === k ? "on" : ""}">${t}</button>`).join("")}</div>
+    <div class="lista ${modo === "alguns" ? "" : "hidden"}">${itensL.map(([id, nome]) => `<label><input type="checkbox" value="${esc(id)}" ${tem.has(id) ? "checked" : ""}>${esc(nome)}</label>`).join("") || `<span style="color:var(--apagado)">Não deu pra carregar a lista.</span>`}</div></div>`;
+}
+function cartaoPlano(p, cat) {
+  return `<form class="plano" data-id="${esc(p.id)}">
+    <div class="topo"><h3>${esc(p.nome)}</h3><span class="mono">${esc(p.id)}</span>${p.ativo ? `<span class="tag ok">À venda</span>` : `<span class="tag">Fora da venda</span>`}</div>
+    <div class="grade">
+      <div><label class="l">Nome que aparece no app</label><input class="campo" name="nome" value="${esc(p.nome)}"></div>
+      <div><label class="l">Nível (maior = mais completo)</label><input class="campo" name="ordem" type="number" min="1" value="${p.ordem}"></div>
+      <div><label class="l">À venda</label><select class="campo" name="ativo"><option value="true" ${p.ativo ? "selected" : ""}>Sim</option><option value="false" ${p.ativo ? "" : "selected"}>Não</option></select></div>
+    </div>
+    <div class="linha" style="margin-bottom:14px"><label class="l">Link de compra (aparece no botão de upgrade de quem tem plano menor)</label><input class="campo" name="checkout" value="${esc(p.checkout || "")}" placeholder="https://..."></div>
+    ${parteRegra(p, "nativos", "Jogos nativos liberados", cat.nativos)}
+    ${parteRegra(p, "retro", "Consoles retrô liberados", cat.retro)}
+    <div style="display:flex;justify-content:flex-end"><button class="btn prim" type="submit">Salvar plano</button></div>
+  </form>`;
+}
+$("#planos").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-modo]"); if (!b) return;
+  const g = b.closest(".regra"); $$("[data-modo]", g).forEach((x) => x.classList.toggle("on", x === b));
+  $(".lista", g).classList.toggle("hidden", b.dataset.modo !== "alguns");
+});
+$("#planos").addEventListener("submit", async (e) => {
+  e.preventDefault(); const f = e.target, regras = {};
+  $$(".regra", f).forEach((g) => {
+    const modo = $("[data-modo].on", g).dataset.modo;
+    regras[g.dataset.tipo] = modo === "todos" ? "todos" : modo === "nenhum" ? [] : $$("input:checked", g).map((i) => i.value);
+  });
+  const d = Object.fromEntries(new FormData(f));
+  try { const r = await api("salvar_plano", { id: f.dataset.id, nome: d.nome, ordem: +d.ordem || 1, ativo: d.ativo === "true", checkout: d.checkout.trim(), regras }); aviso(r.ok ? "Plano salvo." : "Não salvou."); verPlanos(); } catch (er) { falhou(er); }
+});
+$("#b-novo-plano").onclick = () => {
+  abrirJanela(`<h3>Criar plano</h3><p class="sub">Ele nasce fora da venda e sem liberar nada. Depois você escolhe o que ele libera.</p><form id="f-plano">
+    <div class="linha"><label class="l">Código (letras minúsculas, sem espaço. Ex: basico)</label><input class="campo" name="id" required pattern="[a-z0-9_]+"></div>
+    <div class="linha"><label class="l">Nome</label><input class="campo" name="nome" required placeholder="Overbox ..."></div>
+    <div class="fim"><button type="button" class="btn" onclick="fecharJanela()">Cancelar</button><button class="btn prim" type="submit">Criar</button></div></form>`);
+  $("#f-plano").onsubmit = async (e) => {
+    e.preventDefault(); const d = Object.fromEntries(new FormData(e.target));
+    try { const r = await api("salvar_plano", { id: d.id, nome: d.nome, ordem: 1, ativo: false, regras: { nativos: [], retro: [] } }); if (!r.ok) return aviso("Código inválido."); fecharJanela(); aviso("Plano criado."); entrar(); aba("planos"); } catch (er) { falhou(er); }
+  };
+};
+
+// ---------- vendas ----------
+async function vendas() {
+  const r = await api("log");
+  $("#log").innerHTML = r.itens.length ? r.itens.map((l) => {
+    const ok = /^(liberada|reativada)/.test(l.resultado || ""), ruim = /^erro|inativada/.test(l.resultado || "");
+    return `<details><summary><span class="mono">${dataHora(l.recebido_em)}</span><span class="tag ${ok ? "ok" : ruim ? "ruim" : ""}">${esc(l.resultado || "")}</span></summary><pre>${esc(JSON.stringify(l.corpo, null, 2))}</pre></details>`;
+  }).join("") : `<div class="vazio">Nenhum aviso de venda chegou ainda.</div>`;
+}
+
+// ---------- senha ----------
+$("#f-senha").addEventListener("submit", async (e) => {
+  e.preventDefault(); const n = $("#nova").value;
+  if (n.length < 8) return aviso("A senha precisa ter pelo menos 8 caracteres.");
+  if (n !== $("#nova2").value) return aviso("As duas senhas não são iguais.");
+  try { const r = await api("trocar_senha", { nova: n }); if (r.ok) { senha = n; guardar.por(n); $("#nova").value = $("#nova2").value = ""; aviso("Senha trocada."); } } catch (er) { falhou(er); }
+});
+
+senha = guardar.ler(); if (senha) entrar().catch(() => sair());
+</script>
+</body>
+</html>

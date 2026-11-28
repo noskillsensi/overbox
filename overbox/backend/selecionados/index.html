@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Overbox Selecionados</title>
+<meta property="og:title" content="Overbox Selecionados">
+<meta property="og:description" content="Deixe seu email pra receber o acesso antecipado ao Overbox.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080a; --painel:#0f1216; --linha:#222830; --linha2:#2d343d;
+  --texto:#eef1f4; --suave:#b9c0c8; --apagado:#7c858f; --verde:#00ff41; --verde-tinta:#04140a; --ruim:#ff6b5e;
+  --display:"Chakra Petch","Segoe UI",sans-serif; --corpo:"Manrope","Segoe UI",sans-serif; --logo:Anton,Impact,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--texto);font:400 16px/1.55 var(--corpo)}
+button,input{font:inherit;color:inherit}
+.hidden{display:none !important}
+
+.faixas{overflow:hidden;border-bottom:1px solid var(--linha);background:#000;padding:10px 0;display:grid;gap:10px}
+.faixa{display:flex;gap:10px;width:max-content;animation:anda 70s linear infinite}
+.faixa.volta{animation-direction:reverse;animation-duration:85s}
+.faixa img{width:120px;height:150px;object-fit:cover;display:block;background:var(--painel)}
+@keyframes anda{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.faixa{animation:none}}
+
+main{max-width:520px;margin:0 auto;padding:36px 16px 56px}
+.marca{font:400 44px/1 var(--logo);letter-spacing:.01em}
+.marca b{font-weight:400;color:var(--verde)}
+.selo{display:inline-block;margin-top:12px;padding:3px 10px;background:var(--verde);color:var(--verde-tinta);font:700 14px var(--display)}
+h1{font:700 26px/1.2 var(--display);margin:26px 0 10px}
+.texto{color:var(--suave)}
+.texto p+p{margin-top:10px}
+
+form{margin-top:28px;background:var(--painel);border:1px solid var(--linha);padding:22px}
+label{display:block;font-weight:600;font-size:14px;color:var(--suave);margin:0 0 6px}
+label small{font-weight:400;color:var(--apagado)}
+.campo{width:100%;height:48px;padding:0 14px;background:var(--bg);border:1px solid var(--linha2);outline:none;margin-bottom:16px}
+.campo:focus{border-color:var(--verde)}
+.dica{font-size:13px;color:var(--apagado);margin:-10px 0 16px}
+.btn{width:100%;height:52px;border:0;background:var(--verde);color:var(--verde-tinta);font:700 17px var(--display);cursor:pointer;margin-top:4px}
+.btn:disabled{opacity:.55;cursor:default}
+.erro{color:var(--ruim);font-size:14px;margin-top:12px}
+
+.pronto{margin-top:28px;background:var(--painel);border:1px solid var(--linha);border-left:4px solid var(--verde);padding:22px}
+.pronto h2{font:700 22px var(--display);margin-bottom:8px}
+.pronto p{color:var(--suave)}
+.pronto p+p{margin-top:8px}
+.pronto b{color:var(--texto)}
+.pronto button{margin-top:16px;background:none;border:1px solid var(--linha2);padding:10px 16px;cursor:pointer;font-weight:600}
+
+footer{margin-top:36px;color:var(--apagado);font-size:13px}
+</style>
+</head>
+<body>
+
+<div class="faixas" aria-hidden="true"><div class="faixa" id="f1"></div><div class="faixa volta" id="f2"></div></div>
+
+<main>
+  <div class="marca">OVER<b>BOX</b></div>
+  <span class="selo">Selecionados</span>
+
+  <h1>Seu acesso antecipado ao Overbox</h1>
+  <div class="texto">
+    <p>Antes de abrir pra todo mundo, o Overbox vai primeiro pra quem está com a gente desde o começo. É um presente da equipe da Overise, sem custo nenhum.</p>
+    <p>Deixe seu email aqui. Assim que a gente liberar, é só entrar no app com ele.</p>
+  </div>
+
+  <form id="f" novalidate>
+    <label for="nome">Seu nome</label>
+    <input class="campo" id="nome" name="nome" autocomplete="name" maxlength="80">
+    <label for="email">Email</label>
+    <input class="campo" id="email" name="email" type="email" autocomplete="email" maxlength="120" required>
+    <p class="dica">É com esse email que você vai entrar no Overbox.</p>
+    <label for="zap">WhatsApp <small>(opcional)</small></label>
+    <input class="campo" id="zap" name="zap" type="tel" autocomplete="tel" maxlength="40" placeholder="(00) 00000-0000">
+    <button class="btn" id="b">Quero meu acesso</button>
+    <p class="erro hidden" id="erro"></p>
+  </form>
+
+  <div class="pronto hidden" id="pronto">
+    <h2 id="p-titulo">Pronto, recebemos</h2>
+    <p id="p-texto"></p>
+    <button type="button" id="outro">Cadastrar outro email</button>
+  </div>
+
+  <footer>Equipe Overise</footer>
+</main>
+
+<script>
+const SUPA = "https://tsqvltxgygkczstqohds.supabase.co/rest/v1/rpc/overbox_pedir";
+const CHAVE = "sb_publishable_vyrtLl6D9LfUN0iI1HtQeQ_-Gi2Il_t";
+// le o catalogo do mesmo endereco da pagina (o R2 nao libera leitura de outro dominio)
+const R2 = location.protocol.startsWith("http") ? location.origin + "/" : "https://overbox.overisestore.com.br/";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// capas dos jogos passando no topo
+fetch(R2 + "catalogo.json?x=" + Math.floor(Date.now() / 36e5)).then((r) => r.json()).then((c) => {
+  const capas = (c.jogos || []).map((j) => j.capa).filter(Boolean);
+  if (!capas.length) return;
+  const meio = Math.ceil(capas.length / 2);
+  [[capas.slice(0, meio), "#f1"], [capas.slice(meio).concat(capas.slice(0, 2)), "#f2"]].forEach(([l, id]) => {
+    const html = l.map((u) => `<img src="${esc(u)}" alt="" loading="lazy">`).join("");
+    $(id).innerHTML = html + html;   // duas vezes pra emendar sem buraco
+  });
+}).catch(() => { $(".faixas").classList.add("hidden"); });
+
+$("#f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const email = $("#email").value.trim().toLowerCase();
+  const erro = (t) => { $("#erro").textContent = t; $("#erro").classList.remove("hidden"); };
+  $("#erro").classList.add("hidden");
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { erro("Confira o email, parece que está faltando alguma coisa."); $("#email").focus(); return; }
+  const b = $("#b"); b.disabled = true; b.textContent = "Enviando...";
+  try {
+    const r = await fetch(SUPA, { method: "POST", headers: { apikey: CHAVE, Authorization: "Bearer " + CHAVE, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_email: email, p_nome: $("#nome").value.trim(), p_contato: $("#zap").value.trim() }) });
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json();
+    if (!j.ok) { erro(j.erro === "email" ? "Confira o email, parece que está faltando alguma coisa." : "A lista está cheia no momento. Fale com a gente no WhatsApp."); return; }
+    if (j.ja_liberado) {
+      $("#p-titulo").textContent = "Você já tem acesso";
+      $("#p-texto").innerHTML = `O email <b>${esc(email)}</b> já está liberado. É só abrir o Overbox e entrar com ele.`;
+    } else {
+      $("#p-titulo").textContent = "Pronto, recebemos";
+      $("#p-texto").innerHTML = `Seu email <b>${esc(email)}</b> está na lista. Quando a gente liberar, é só entrar no Overbox com ele.`;
+    }
+    $("#f").classList.add("hidden"); $("#pronto").classList.remove("hidden");
+  } catch { erro("Não deu pra enviar agora. Confira a internet e tente de novo."); }
+  finally { b.disabled = false; b.textContent = "Quero meu acesso"; }
+});
+$("#outro").onclick = () => { $("#f").reset(); $("#pronto").classList.add("hidden"); $("#f").classList.remove("hidden"); $("#nome").focus(); };
+</script>
+</body>
+</html>

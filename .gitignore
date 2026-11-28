@@ -1,0 +1,9 @@
+.r2
+*.r2
+__pycache__/
+bin/
+dist/
+*.exe
+*.dll
+*.zip
+.env

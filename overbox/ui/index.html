@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Overbox</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="fontes.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="retro.css">
+<script>try { if (localStorage.getItem("overbox_biblioteca") === "fileira") document.documentElement.classList.add("modo-fileira"); } catch (e) {}</script>
+<script src="sons.js"></script>
+<script src="abertura.js"></script>
+<link rel="stylesheet" href="tv.css">
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="mark" title="Overbox"><span>O<b>B</b></span></div>
+    <button class="nav on" data-view="biblioteca" title="Biblioteca"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></button>
+    <button class="nav" data-view="retro" title="Retrô"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a4 4 0 0 1 4 4v1.5a3 3 0 0 1-5.4 1.8L14.5 14h-5l-1.1 1.3A3 3 0 0 1 3 13.5V12a4 4 0 0 1 4-4z"/><path d="M7.5 10.5v3M6 12h3"/><circle cx="16" cy="11" r=".6" fill="currentColor"/><circle cx="17.6" cy="12.8" r=".6" fill="currentColor"/></svg></button>
+    <button class="nav" data-view="downloads" title="Downloads"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg><span class="pip hidden" id="pip">0</span></button>
+    <button class="nav" data-view="ajustes" title="Configurações"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    <button class="nav" data-view="suporte" title="Suporte"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V16.5H5A1.5 1.5 0 0 1 3.5 15V7A1.5 1.5 0 0 1 5 5.5z"/></svg></button>
+    <div class="grow"></div>
+    <div class="gp-rail hidden" id="gp-rail" aria-hidden="true"></div>
+    <button class="rail-btn" id="tt-btn-ajuda" title="Ajuda"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></button>
+    <button class="rail-btn" id="conta-rail" title="Sua conta"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.2-3.3 3.9-5 7-5s5.8 1.7 7 5"/></svg></button>
+    <span class="ver" id="ver">v0.1</span>
+  </aside>
+
+  <main class="main">
+    <section class="view" id="v-biblioteca">
+      <div class="hero" id="hero"></div>
+      <div class="inner">
+        <div class="hero-pontos" id="hero-pontos"></div>
+        <div class="feature" id="feature"></div>
+        <div class="shelf">
+          <div class="shelf-head">
+            <h2>Sua biblioteca</h2><span class="count" id="count"></span>
+            <div class="filters" id="filters"></div>
+            <div class="modos" id="modos"><button data-modo="grade" title="Grade: todos os jogos de uma vez"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></button><button data-modo="fileira" title="Fileira: como a tela inicial de um console"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="7" width="5.5" height="10" rx="1.2"/><rect x="9.25" y="7" width="5.5" height="10" rx="1.2"/><rect x="16" y="7" width="5.5" height="10" rx="1.2"/></svg></button></div>
+          </div>
+          <div class="grid" id="grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view hidden" id="v-retro"><div class="inner"></div></section>
+
+    <section class="view hidden" id="v-downloads"><div class="inner"><div class="page">
+      <h2>Downloads</h2><p class="sub">Pode fechar o Overbox: quando abrir de novo, o download continua de onde parou.</p>
+      <div class="list" id="dl-list"></div>
+    </div></div></section>
+
+    <section class="view hidden" id="v-ajustes"><div class="inner"><div class="page">
+      <h2>Configurações</h2><p class="sub">Sua conta, a biblioteca, sons, onde os jogos ficam e informações do Overbox.</p>
+      <div class="panel">
+        <h3>Conta</h3>
+        <div class="val"><code id="conta-email"></code><button class="btn prim hidden" id="conta-upgrade"></button><button class="btn" id="sair-conta">Sair da conta</button></div>
+        <p id="conta-plano"></p>
+      </div>
+      <div class="panel" id="aj-biblioteca">
+        <h3>Biblioteca</h3>
+        <div class="op" style="margin-top:16px"><div class="op-n">Jeito de mostrar os jogos<small>Grade mostra todos os jogos de uma vez. Fileira é como a tela inicial de um console: os jogos numa linha só, bom pra usar com controle.</small></div>
+          <div class="seg"><button data-modo="grade">Grade</button><button data-modo="fileira">Fileira</button></div></div>
+      </div>
+      <div class="panel" id="aj-sons">
+        <h3>Sons e abertura</h3>
+        <div class="ops-sons">
+          <div class="op"><div class="op-n">Sons do Overbox</div>
+            <div class="seg" data-pref="modo"><button data-v="moderno">Ligados</button><button data-v="nenhum">Desligados</button></div></div>
+          <div class="op so-com-som"><div class="op-n">Volume</div>
+            <div class="seg" data-pref="volume"><button data-v="0.35">Baixo</button><button data-v="0.7">Médio</button><button data-v="1">Alto</button></div></div>
+          <div class="op"><div class="op-n">Abertura<small>A animação quando o Overbox abre, com o som de assinatura dele. Qualquer tecla, clique ou botão do controle pula.</small></div>
+            <div class="seg" data-pref="abertura"><button data-v="som">Com som</button><button data-v="mudo">Sem som</button><button data-v="off">Desligada</button></div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Pasta dos jogos</h3>
+        <div class="val"><code id="pasta"></code><button class="btn" id="trocar-pasta">Trocar pasta</button></div>
+        <p id="livre"></p>
+        <p>Vale para os próximos jogos que você instalar. Os que já estão instalados continuam onde estão.</p>
+      </div>
+      <div class="panel">
+        <h3>Jogos retrô</h3>
+        <p id="retro-disco">Calculando...</p>
+        <p>Pra apagar um jogo só, abra ele na aba Retrô e clique em Apagar do PC. Os saves ficam guardados mesmo apagando.</p>
+        <div class="val" style="margin-top:14px"><button class="btn bad" id="retro-apagar">Apagar todos os jogos retrô e o emulador</button></div>
+      </div>
+      <div class="panel">
+        <h3>Catálogo</h3>
+        <p id="cat-info"></p>
+        <div class="val" style="margin-top:14px"><button class="btn" id="recarregar">Procurar jogos novos</button></div>
+      </div>
+    </div></div></section>
+
+    <section class="view hidden" id="v-suporte"><div class="inner"><div class="page">
+      <h2>Suporte</h2><p class="sub">Algum jogo não abriu ou travou? Fala com a gente.</p>
+      <div class="contacts">
+        <button class="contact" data-link="https://wa.me/5568999215897"><b>WhatsApp</b><span>Atendimento da equipe Overise. Mande o nome do jogo e um print do problema.</span><em>Abrir conversa</em></button>
+        <button class="contact" data-link="https://discord.gg/MZwDa9jvUd"><b>Discord</b><span>Comunidade, novidades e jogos que estão chegando.</span><em>Entrar no servidor</em></button>
+      </div>
+    </div></div></section>
+
+    <header class="top">
+      <div class="brand"><span class="w">Over<b>box</b></span><small>GAMES</small></div>
+      <div class="crumb" id="crumb">Biblioteca</div>
+      <span class="offline hidden" id="offline">Sem internet: mostrando a última lista salva</span>
+      <label class="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+        <input id="busca" placeholder="Buscar na biblioteca" autocomplete="off"><kbd>Ctrl K</kbd>
+      </label>
+    </header>
+
+    <div class="dock hidden" id="dock"></div>
+    <div class="toast hidden" id="toast"></div>
+  </main>
+</div>
+<div class="menu hidden" id="menu-pop"></div>
+<div class="modal hidden" id="opc"><div class="box opc"><div class="o-topo"><h4>Configurações</h4><p class="o-sub" id="o-sub"></p></div><div class="o-corpo"><div id="o-l"></div><div class="o-port hidden" id="o-port"><div><b id="o-port-t"></b><span id="o-port-x"></span></div><button class="btn" id="o-port-b">Abrir configurações completas</button></div></div><div class="o-rodape"><p class="o-nota">Valem na próxima vez que o jogo abrir. Se o jogo ficar pesado, baixe o FPS ou a resolução.</p><div class="acts"><button class="btn" id="o-nao">Cancelar</button><button class="btn prim" id="o-sim">Salvar</button></div></div></div></div>
+<div class="modal hidden" id="discos"><div class="box discos"><h4>Onde instalar?</h4><p id="d-sub"></p><div id="d-l"></div><div class="acts"><button class="btn" id="d-nao" data-fechar onclick="document.getElementById('discos').classList.add('hidden')">Cancelar</button></div></div></div>
+<div class="modal hidden" id="modal"><div class="box"><h4 id="m-t"></h4><p id="m-p"></p><div class="acts"><button class="btn" id="m-nao">Cancelar</button><button class="btn prim" id="m-sim">Confirmar</button></div></div></div>
+<div class="modal hidden" id="reqs"><div class="box reqs"><h4>Requisitos</h4><p class="o-sub" id="r-sub"></p><dl id="r-l"></dl><div class="acts"><button class="btn prim" id="r-ok" data-fechar onclick="document.getElementById('reqs').classList.add('hidden')">Entendi</button></div></div></div>
+<div class="gp-aviso" id="gp-aviso" aria-live="polite"></div>
+<div class="gp-dicas hidden" id="gp-dicas"></div>
+<div class="login" id="login"><div class="lg-box">
+  <div class="lg-marca">OVER<b>BOX</b></div>
+  <div id="lg-checando"><p class="lg-sub">Verificando sua conta...</p></div>
+  <div id="lg-entrar" class="hidden">
+    <h2>Entre na sua conta</h2>
+    <p class="lg-sub">Use o email que você colocou na compra do Overbox.</p>
+    <form id="lg-form" autocomplete="on"><input id="lg-email" type="email" placeholder="seu@email.com" autocomplete="email" spellcheck="false"><button class="play" id="lg-btn" type="submit">Entrar</button></form>
+    <p class="lg-erro hidden" id="lg-erro"></p>
+    <p class="lg-rodape"><button id="lg-comprar" class="hidden">Ainda não tem? Conheça o Overbox</button><button data-link="https://suporte.overisestore.com.br">Falar com o suporte</button></p>
+  </div>
+</div></div>
+<script src="app.js"></script>
+<script src="controle.js"></script>
+<script src="tutorial.js"></script>
+<script src="retro.js"></script>
+<script src="entrada.js"></script>
+<script src="pausa.js"></script>
+<script src="tv.js"></script>
+</body>
+</html>

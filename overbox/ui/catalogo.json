@@ -1,0 +1,220 @@
+{
+ "versao_catalogo": 4,
+ "jogos": [
+  {
+   "id": "gow3",
+   "nome": "God of War III",
+   "subtitulo": "Remastered",
+   "plataforma": "PS4",
+   "tipo": "Port nativo",
+   "genero": "Ação",
+   "ano": 2015,
+   "idioma": "Português (menus e áudio)",
+   "descricao": "Kratos contra o Olimpo, rodando direto no processador do PC, sem emulador. Abre em tela cheia e em português.",
+   "fps": "120 FPS",
+   "origem": "https://pub-111f28a641aa4bc596d28798e2994400.r2.dev/gow3/",
+   "abrir": "God of War III.exe",
+   "baixar_bytes": 21934609942,
+   "instalado_bytes": 33797312914,
+   "versao": 3,
+   "capa": "https://pub-111f28a641aa4bc596d28798e2994400.r2.dev/_arte/gow3_capa.jpg",
+   "destaque": "https://pub-111f28a641aa4bc596d28798e2994400.r2.dev/_arte/gow3_destaque.jpg",
+   "port": {
+    "repo": "FelipePrado0/gow3_pc",
+    "asset": "gow3-windows.zip",
+    "zip_raiz": "gow3-windows/",
+    "pasta": "gow3-windows",
+    "preservar": [
+     "user/",
+     "out/",
+     "gow3.ini",
+     "patches.json"
+    ],
+    "tag_pacote": "windows-v2.2.0"
+   }
+  },
+  {
+   "id": "uncharted",
+   "nome": "Uncharted",
+   "subtitulo": "Coleção Nathan Drake",
+   "plataforma": "PS4",
+   "tipo": "Port nativo",
+   "genero": "Ação e aventura",
+   "ano": 2015,
+   "idioma": "Português (escolha no primeiro início)",
+   "descricao": "A trilogia de Nathan Drake remasterizada, rodando direto no PC. Escolha por qual aventura começar.",
+   "fps": "60 ou 120 FPS",
+   "requisito": "Pede uns 8 GB de memória livre para abrir",
+   "partes": [
+    {
+     "id": "u1",
+     "nome": "Uncharted",
+     "sub": "Drake's Fortune"
+    },
+    {
+     "id": "u2",
+     "nome": "Uncharted 2",
+     "sub": "Among Thieves"
+    },
+    {
+     "id": "u3",
+     "nome": "Uncharted 3",
+     "sub": "Drake's Deception"
+    }
+   ],
+   "port": {
+    "repo": "Supermedo/uncharted_pc",
+    "asset": "uncharted-windows.zip",
+    "zip_raiz": "uncharted-windows/",
+    "pasta": "uc-windows",
+    "preservar": [
+     "user/",
+     "out/",
+     "art/",
+     "bbport.ini",
+     "input.ini"
+    ],
+    "tag_pacote": "v0.3.3"
+   },
+   "origem": "https://pub-111f28a641aa4bc596d28798e2994400.r2.dev/uncharted/",
+   "abrir": "Uncharted.exe",
+   "baixar_bytes": 43477802219,
+   "instalado_bytes": 64187874634,
+   "versao": 1,
+   "capa": "https://pub-111f28a641aa4bc596d28798e2994400.r2.dev/_arte/uncharted_capa.jpg",
+   "destaque": "https://pub-111f28a641aa4bc596d28798e2994400.r2.dev/_arte/uncharted_destaque.jpg"
+  },
+  {
+   "id": "bloodborne",
+   "nome": "Bloodborne",
+   "subtitulo": "",
+   "plataforma": "PS4",
+   "tipo": "Port nativo",
+   "genero": "Ação e RPG",
+   "ano": 2015,
+   "idioma": "Português (texto e dublagem)",
+   "descricao": "Yharnam, caçadores e pesadelos, rodando nativo no PC em tela cheia e dublado em português.",
+   "fps": "60 FPS ou mais",
+   "requisito": "Pede uns 8 GB de memória livre para abrir",
+   "origem": "https://pub-111f28a641aa4bc596d28798e2994400.r2.dev/bloodborne/",
+   "abrir": "Bloodborne.exe",
+   "baixar_bytes": 31063025511,
+   "instalado_bytes": 31720530958,
+   "versao": 1,
+   "capa": "https://pub-111f28a641aa4bc596d28798e2994400.r2.dev/_arte/bloodborne_capa.jpg",
+   "destaque": "",
+   "port": {
+    "repo": "Supermedo/bloodborne_pc",
+    "asset": "Bloodborne-Windows.zip",
+    "zip_raiz": "bbport-windows/",
+    "pasta": "bbport-windows",
+    "preservar": [
+     "user/",
+     "out/",
+     "bbport.ini",
+     "input.ini"
+    ],
+    "tag_pacote": "windows-v1.7.2"
+   }
+  },
+  {
+   "id": "infamous",
+   "nome": "inFAMOUS Second Son",
+   "subtitulo": "",
+   "plataforma": "PS4",
+   "tipo": "Port nativo",
+   "genero": "Ação em mundo aberto",
+   "ano": 2014,
+   "idioma": "Idioma do Windows",
+   "descricao": "Delsin e os poderes de fumaça, neon e vídeo em Seattle, rodando nativo no PC. Port em desenvolvimento: o jogo vai até o gameplay, mas ainda pode ter quedas de desempenho e falhas de imagem.",
+   "fps": "60 FPS",
+   "requisito": "Pede uns 9 GB de memória livre e placa de vídeo com 6 GB",
+   "origem": "https://pub-111f28a641aa4bc596d28798e2994400.r2.dev/infamous/",
+   "abrir": "inFAMOUS Second Son.exe",
+   "baixar_bytes": 21401580511,
+   "instalado_bytes": 29013762719,
+   "versao": 1,
+   "capa": "https://pub-111f28a641aa4bc596d28798e2994400.r2.dev/_arte/infamous_capa.jpg",
+   "destaque": "https://pub-111f28a641aa4bc596d28798e2994400.r2.dev/_arte/infamous_destaque.jpg",
+   "port": {
+    "repo": "HayatoG/iss_pc",
+    "asset": "infamous-windows-x86_64.zip",
+    "zip_raiz": "infamous-windows-x86_64/",
+    "pasta": "iss-windows",
+    "preservar": [
+     "user/"
+    ],
+    "tag_pacote": "v2026.10.16-75e1de3"
+   }
+  },
+  {
+   "id": "black",
+   "nome": "Black",
+   "subtitulo": "",
+   "plataforma": "Xbox",
+   "tipo": "Port nativo",
+   "genero": "Tiro",
+   "ano": 2006,
+   "idioma": "Português (legendas)",
+   "descricao": "O tiroteio mais destrutivo da sua época, rodando direto no PC a 60 FPS e legendado em português.",
+   "fps": "60 FPS",
+   "origem": "https://pub-111f28a641aa4bc596d28798e2994400.r2.dev/black/",
+   "abrir": "port/black.exe",
+   "baixar_bytes": 1188234023,
+   "instalado_bytes": 1630237224,
+   "versao": 1,
+   "capa": "https://pub-111f28a641aa4bc596d28798e2994400.r2.dev/_arte/black_capa.jpg",
+   "destaque": ""
+  },
+  {
+   "id": "dbzbt3",
+   "nome": "Dragon Ball Z Budokai Tenkaichi 3",
+   "subtitulo": "",
+   "plataforma": "PS2",
+   "tipo": "Port nativo",
+   "genero": "Luta",
+   "ano": 2007,
+   "idioma": "Inglês",
+   "descricao": "O clássico de luta de Dragon Ball com mais de 150 personagens, rodando nativo no PC em tela cheia e widescreen.",
+   "fps": "60 FPS",
+   "origem": "https://pub-111f28a641aa4bc596d28798e2994400.r2.dev/dbzbt3/",
+   "abrir": "Tenkaichi3Decomp.exe",
+   "baixar_bytes": 1943110459,
+   "instalado_bytes": 2917572368,
+   "versao": 1,
+   "capa": "https://pub-111f28a641aa4bc596d28798e2994400.r2.dev/_arte/dbzbt3_capa.jpg",
+   "destaque": "",
+   "port": {
+    "repo": "z3xox/Tenkaichi3Decomp",
+    "asset": "Tenkaichi3Decomp-windows-x64.zip",
+    "zip_raiz": "Tenkaichi3Decomp/",
+    "pasta": "",
+    "preservar": [
+     "saves/",
+     "gamedata/",
+     "bt3_settings.txt"
+    ],
+    "tag_pacote": "v0.1.35.4"
+   }
+  },
+  {
+   "id": "mc3",
+   "nome": "Midnight Club 3",
+   "subtitulo": "DUB Edition Remix",
+   "plataforma": "Xbox",
+   "tipo": "Recompilação",
+   "genero": "Corrida",
+   "ano": 2005,
+   "idioma": "Inglês",
+   "descricao": "Rachas pelas ruas de San Diego, Atlanta e Detroit, recompilado para rodar direto no PC.",
+   "fps": "60 FPS",
+   "origem": "https://pub-111f28a641aa4bc596d28798e2994400.r2.dev/mc3/",
+   "abrir": "Midnight Club 3.exe",
+   "baixar_bytes": 3582810161,
+   "instalado_bytes": 4904317222,
+   "versao": 1,
+   "capa": "",
+   "destaque": ""
+  }
+ ]
+}

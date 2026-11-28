@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Overbox</title>
+<link rel="stylesheet" href="fontes.css">
+<style>
+  :root{--bg:#07080a;--text:#eef1f4;--soft:#b9c0c8;--muted:#7c858f;--accent:#00ff41;--line:rgba(255,255,255,.08)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--text);font-family:Manrope,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;user-select:none;overflow:hidden;
+       display:grid;place-items:center;
+       background-image:radial-gradient(ellipse 60% 45% at 50% 42%,rgba(0,255,65,.07),transparent 70%)}
+  .box{width:min(380px,80vw);display:flex;flex-direction:column;align-items:center}
+  .brand{display:flex;flex-direction:column;align-items:center;line-height:1;margin-bottom:46px}
+  .brand .w{font:400 58px/1 Anton,Impact,sans-serif;letter-spacing:.005em;text-transform:uppercase}
+  .brand .w b{font-weight:400;color:var(--accent)}
+  .brand small{font:600 12px Manrope,sans-serif;letter-spacing:.42em;color:var(--soft);margin-top:7px;padding-left:.42em}
+  h1{font:600 17px "Chakra Petch","Segoe UI",sans-serif;letter-spacing:.01em}
+  .sub{color:var(--muted);font-size:13px;margin-top:6px;min-height:18px}
+  .bar{width:100%;height:4px;border-radius:4px;background:var(--line);margin-top:26px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:4px;transition:width .25s ease;box-shadow:0 0 12px rgba(0,255,65,.55)}
+  .pct{font:500 12px "JetBrains Mono",Consolas,monospace;color:var(--muted);margin-top:12px;letter-spacing:.04em}
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="brand"><span class="w">Over<b>box</b></span><small>GAMES</small></div>
+    <h1 id="t">Atualizando o Overbox</h1>
+    <p class="sub" id="s">Baixando a versão nova</p>
+    <div class="bar"><i id="b"></i></div>
+    <p class="pct" id="p">0%</p>
+  </div>
+<script>
+  // o programa chama p(porcentagem, texto) enquanto baixa e instala
+  function p(n, texto){
+    n = Math.max(0, Math.min(100, Math.round(n)));
+    document.getElementById('b').style.width = n + '%';
+    document.getElementById('p').textContent = n + '%';
+    if (texto) document.getElementById('s').textContent = texto;
+  }
+  var q = new URLSearchParams(location.search);
+  if (q.get('v')) document.getElementById('s').textContent = 'Baixando a versão ' + q.get('v');
+  if (q.get('demo')) p(+q.get('demo'));
+</script>
+</body>
+</html>

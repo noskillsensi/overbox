@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Overbox</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+  :root{
+    --bg:#07080a; --rail:#0b0d10; --surface:#111419; --raised:#171b21; --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
+    --text:#eef1f4; --soft:#b9c0c8; --muted:#7c858f; --accent:#00ff41; --accent-ink:#04140a; --accent-dim:rgba(0,255,65,.14);
+    --warn:#ffb020;
+    --display:"Chakra Petch", "Segoe UI", sans-serif; --body:"Manrope", "Segoe UI", sans-serif; --mono:"JetBrains Mono", Consolas, monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:14px;-webkit-font-smoothing:antialiased;overflow:hidden}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  svg{display:block}
+
+  .app{display:grid;grid-template-columns:76px 1fr;height:100vh}
+
+  /* ---------- trilho ---------- */
+  .rail{background:var(--rail);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:18px 0 16px;gap:6px}
+  .mark{width:44px;height:44px;border-radius:11px;background:#000;display:grid;place-items:center;margin-bottom:22px;font:400 17px/1 Anton,Impact,sans-serif;letter-spacing:.01em;color:#fff;padding-top:1px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+  .mark b{font-weight:400;color:var(--accent)}
+  .nav{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:var(--muted);position:relative;transition:background .15s,color .15s}
+  .nav:hover{background:var(--surface);color:var(--soft)}
+  .nav.on{background:var(--accent-dim);color:var(--accent)}
+  .nav.on::before{content:"";position:absolute;left:-14px;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--accent)}
+  .nav .pip{position:absolute;top:8px;right:8px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font:700 10px/16px var(--body);text-align:center}
+  .rail .grow{flex:1}
+  .ver{font:500 10px var(--mono);color:#4b525b;letter-spacing:.04em}
+
+  /* ---------- area principal ---------- */
+  .main{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+  .top{height:52px;display:flex;align-items:center;gap:16px;padding:0 8px 0 28px;position:relative;z-index:3}
+  .brand{display:flex;flex-direction:column;align-items:center;line-height:1}
+  .brand .w{font:400 25px/1 Anton,Impact,sans-serif;letter-spacing:.005em;text-transform:uppercase}
+  .brand .w b{font-weight:400;color:var(--accent)}
+  .brand small{font:600 7.5px var(--body);letter-spacing:.42em;color:var(--soft);margin-top:3px;padding-left:.42em}
+  .crumb{color:var(--muted);font-size:13px;padding-left:16px;border-left:1px solid var(--line2)}
+  .search{margin-left:auto;width:300px;height:34px;border-radius:9px;background:rgba(17,20,25,.72);border:1px solid var(--line);display:flex;align-items:center;gap:9px;padding:0 12px;color:var(--muted);font-size:13px;backdrop-filter:blur(8px)}
+  .search kbd{margin-left:auto;font:500 10.5px var(--mono);color:#59616b;border:1px solid var(--line2);border-radius:5px;padding:1px 6px}
+  .win{display:flex;margin-left:6px}
+  .win button{width:44px;height:34px;display:grid;place-items:center;color:var(--muted);border-radius:6px}
+  .win button:hover{background:var(--surface);color:var(--text)}
+
+  /* ---------- destaque ---------- */
+  .hero{position:absolute;inset:0 0 auto 0;height:470px;z-index:0}
+  .hero img{position:absolute;right:0;top:0;width:78%;height:100%;object-fit:cover;object-position:62% 38%}
+  .hero::after{content:"";position:absolute;inset:0;background:
+      linear-gradient(90deg,var(--bg) 22%,rgba(7,8,10,.86) 40%,rgba(7,8,10,.25) 70%,rgba(7,8,10,.1)),
+      linear-gradient(0deg,var(--bg) 2%,rgba(7,8,10,.0) 46%),
+      linear-gradient(180deg,rgba(7,8,10,.65),rgba(7,8,10,0) 22%)}
+  .feature{position:relative;z-index:2;padding:30px 0 0 56px;max-width:640px;height:404px}
+  .eyebrow{display:flex;gap:8px;align-items:center;margin-bottom:16px}
+  .chip{font:600 10.5px var(--body);letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:6px;border:1px solid var(--line2);color:var(--soft);background:rgba(11,13,16,.55)}
+  .chip.plat{color:var(--text);border-color:rgba(255,255,255,.22)}
+  .chip.ok{color:var(--accent);border-color:rgba(0,255,65,.35);background:rgba(0,255,65,.07);display:flex;gap:6px;align-items:center}
+  .chip.ok i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+  h1{font:700 58px/0.98 var(--display);letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+  h1 span{display:block;font-size:24px;letter-spacing:.34em;color:var(--soft);font-weight:600;margin-top:10px}
+  .lede{margin-top:16px;color:var(--soft);font-size:15px;line-height:1.55;max-width:46ch}
+  .facts{display:flex;gap:28px;margin-top:20px}
+  .fact dt{font:600 10.5px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .fact dd{margin-top:5px;font:600 14px var(--body);font-variant-numeric:tabular-nums}
+  .actions{display:flex;gap:10px;margin-top:26px;align-items:center}
+  .play{height:52px;padding:0 30px 0 24px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font:700 15px var(--display);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,255,65,.22),inset 0 -2px 0 rgba(0,0,0,.18)}
+  .play:hover{filter:brightness(1.06)}
+  .ghost{height:52px;width:52px;border-radius:12px;border:1px solid var(--line2);background:rgba(17,20,25,.6);display:grid;place-items:center;color:var(--soft);backdrop-filter:blur(8px)}
+  .ghost:hover{color:var(--text);border-color:rgba(255,255,255,.25)}
+  .last{margin-left:12px;color:var(--muted);font-size:12.5px;line-height:1.4}
+  .last b{display:block;color:var(--soft);font-weight:600}
+
+  /* ---------- biblioteca ---------- */
+  .shelf{position:relative;z-index:2;padding:0 56px 96px}
+  .shelf-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .shelf-head h2{font:600 18px var(--display);letter-spacing:.08em;text-transform:uppercase}
+  .count{color:var(--muted);font-size:13px}
+  .filters{margin-left:auto;display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px}
+  .filters button{height:28px;padding:0 13px;border-radius:7px;color:var(--muted);font-size:12.5px;font-weight:600}
+  .filters button.on{background:var(--raised);color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+  .card{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:var(--surface);box-shadow:0 14px 30px rgba(0,0,0,.45);transition:transform .2s}
+  .card:hover{transform:translateY(-4px)}
+  .card img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+  .card::after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
+  .card.sel::after{box-shadow:inset 0 0 0 2px var(--accent),0 0 0 4px rgba(0,255,65,.12)}
+  .card .plat{position:absolute;top:10px;left:10px;font:700 10px var(--mono);letter-spacing:.06em;padding:4px 7px;border-radius:6px;background:rgba(7,8,10,.78);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px)}
+  .card .foot{position:absolute;left:0;right:0;bottom:0;padding:44px 12px 12px;background:linear-gradient(0deg,rgba(7,8,10,.96) 30%,rgba(7,8,10,0))}
+  .card .name{font:600 13.5px/1.22 var(--display);letter-spacing:.02em}
+  .card .state{margin-top:6px;display:flex;align-items:center;gap:7px;font-size:12px;color:var(--soft)}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px rgba(0,255,65,.8)}
+  .get{color:var(--text);font-weight:700}
+  .get small{color:var(--muted);font-weight:500;margin-left:4px;font-size:12px}
+  .bar{height:4px;border-radius:2px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}
+  .bar i{display:block;height:100%;width:42%;background:var(--accent);border-radius:2px;box-shadow:0 0 10px rgba(0,255,65,.6)}
+  .pct{margin-left:auto;font:500 11px var(--mono);color:var(--accent)}
+
+  /* capa gerada (jogo sem arte) */
+  .gen{position:absolute;inset:0;background:
+      radial-gradient(120% 70% at 85% 10%,rgba(255,40,140,.55),transparent 55%),
+      radial-gradient(110% 60% at 0% 100%,rgba(0,200,255,.45),transparent 60%),
+      linear-gradient(160deg,#1a0b22,#07080a 70%);overflow:hidden}
+  .gen::before{content:"";position:absolute;left:-20%;right:-20%;bottom:22%;height:46%;background:
+      repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px 34px),
+      repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 1px,transparent 1px 22px);
+      transform:perspective(220px) rotateX(58deg);transform-origin:bottom}
+  .gen .t{position:absolute;left:16px;right:16px;top:17%;font:700 30px/0.94 var(--display);text-transform:uppercase;letter-spacing:.01em;color:#fff;text-shadow:0 0 18px rgba(255,60,160,.55)}
+  .gen .t em{font-style:normal;display:block;font-size:64px;line-height:.9;background:linear-gradient(180deg,#fff,#ffb3dc);-webkit-background-clip:text;color:transparent;text-shadow:none}
+  .gen .s{position:absolute;left:16px;top:calc(17% + 124px);font:600 9.5px var(--body);letter-spacing:.26em;color:#9fe7ff}
+
+  /* ---------- barra de download ---------- */
+  .dock{position:absolute;left:28px;right:28px;bottom:18px;z-index:4;height:64px;border-radius:14px;background:rgba(17,20,25,.86);border:1px solid var(--line2);backdrop-filter:blur(14px);display:flex;align-items:center;gap:14px;padding:0 10px 0 10px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+  .dock img{width:34px;height:46px;border-radius:6px;object-fit:cover}
+  .dock .what{min-width:230px}
+  .dock .what b{display:block;font-weight:700;font-size:13.5px}
+  .dock .what span{color:var(--muted);font-size:12px}
+  .dock .track{flex:1}
+  .dock .track .bar{margin:0;height:6px;border-radius:3px}
+  .dock .nums{display:flex;justify-content:space-between;margin-top:7px;font:500 11.5px var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+  .dock .nums em{font-style:normal;color:var(--muted)}
+  .dock .act{height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line2);font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px;color:var(--text)}
+  .dock .act:hover{background:var(--raised)}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="rail">
+    <div class="mark" title="Overbox"><span>O<b>B</b></span></div>
+    <button class="nav on" title="Biblioteca"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></button>
+    <button class="nav" title="Downloads"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg><span class="pip">1</span></button>
+    <button class="nav" title="Configurações"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
+    <button class="nav" title="Suporte"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V16.5H5A1.5 1.5 0 0 1 3.5 15V7A1.5 1.5 0 0 1 5 5.5z"/></svg></button>
+    <div class="grow"></div>
+    <span class="ver">v0.1</span>
+  </aside>
+
+  <main class="main">
+    <div class="hero"><img src="capas/hero_gow3.jpg" alt=""></div>
+
+    <header class="top">
+      <div class="brand"><span class="w">Over<b>box</b></span><small>GAMES</small></div>
+      <div class="crumb">Biblioteca</div>
+      <div class="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+        Buscar na biblioteca <kbd>Ctrl K</kbd>
+      </div>
+      <div class="win">
+        <button title="Minimizar"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M1.5 6h9" stroke="currentColor" stroke-width="1.2"/></svg></button>
+        <button title="Maximizar"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="1.5" y="1.5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/></svg></button>
+        <button title="Fechar"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.2"/></svg></button>
+      </div>
+    </header>
+
+    <section class="feature">
+      <div class="eyebrow">
+        <span class="chip plat">PS4</span>
+        <span class="chip">Port nativo</span>
+        <span class="chip ok"><i></i>Instalado</span>
+      </div>
+      <h1>God of War<span>III Remastered</span></h1>
+      <p class="lede">Kratos contra o Olimpo, rodando direto no processador do PC, sem emulador. Abre em tela cheia e em português.</p>
+      <dl class="facts">
+        <div class="fact"><dt>No disco</dt><dd>31,5 GB</dd></div>
+        <div class="fact"><dt>Idioma</dt><dd>Português</dd></div>
+        <div class="fact"><dt>Desempenho</dt><dd>120 FPS</dd></div>
+        <div class="fact"><dt>Controle</dt><dd>Teclado e controle</dd></div>
+      </dl>
+      <div class="actions">
+        <button class="play"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Jogar</button>
+        <button class="ghost" title="Abrir pasta do jogo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.2l2 2.2H19a1.5 1.5 0 0 1 1.5 1.5v7.8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/></svg></button>
+        <button class="ghost" title="Opções do jogo"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></svg></button>
+        <p class="last"><b>Jogado hoje</b>Último save às 19:13</p>
+      </div>
+    </section>
+
+    <section class="shelf">
+      <div class="shelf-head">
+        <h2>Sua biblioteca</h2>
+        <span class="count">5 jogos, 2 instalados</span>
+        <div class="filters">
+          <button class="on">Todos</button><button>PS4</button><button>PS2</button><button>Xbox</button>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card sel">
+          <img src="capas/c_gow3.jpg" alt="God of War III">
+          <span class="plat">PS4</span>
+          <div class="foot"><div class="name">God of War III</div><div class="state"><span class="dot"></span>Instalado</div></div>
+        </article>
+        <article class="card">
+          <img src="capas/c_bloodborne.jpg" alt="Bloodborne">
+          <span class="plat">PS4</span>
+          <div class="foot"><div class="name">Bloodborne</div><div class="state">Baixando<span class="pct">42%</span></div><div class="bar"><i></i></div></div>
+        </article>
+        <article class="card">
+          <img src="capas/c_black.jpg" alt="Black">
+          <span class="plat">XBOX</span>
+          <div class="foot"><div class="name">Black</div><div class="state"><span class="dot"></span>Instalado</div></div>
+        </article>
+        <article class="card">
+          <img src="capas/c_dbzbt3.jpg" alt="Dragon Ball Z Budokai Tenkaichi 3">
+          <span class="plat">PS2</span>
+          <div class="foot"><div class="name">DBZ Budokai Tenkaichi 3</div><div class="state"><span class="get">Instalar<small>1,8 GB</small></span></div></div>
+        </article>
+        <article class="card">
+          <div class="gen"><div class="t">Midnight Club<em>3</em></div><div class="s">DUB EDITION REMIX</div></div>
+          <span class="plat">XBOX</span>
+          <div class="foot"><div class="name">Midnight Club 3</div><div class="state"><span class="get">Instalar<small>3,3 GB</small></span></div></div>
+        </article>
+      </div>
+    </section>
+
+    <div class="dock">
+      <img src="capas/c_bloodborne.jpg" alt="">
+      <div class="what"><b>Baixando Bloodborne</b><span>Pode fechar o Overbox, ele continua depois</span></div>
+      <div class="track">
+        <div class="bar"><i></i></div>
+        <div class="nums"><span>12,1 de 28,9 GB</span><em>24,6 MB/s, faltam 11 min</em></div>
+      </div>
+      <button class="act"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect x="3" y="2.5" width="2.6" height="9" rx="1"/><rect x="8.4" y="2.5" width="2.6" height="9" rx="1"/></svg>Pausar</button>
+    </div>
+  </main>
+</div>
+</body>
+</html>
